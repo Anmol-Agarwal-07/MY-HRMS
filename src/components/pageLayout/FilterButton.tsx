@@ -1,6 +1,7 @@
 import { Box, Typography } from "@mui/material";
 import FilterAlt from "@mui/icons-material/FilterAlt";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import { COLORS } from "@/themes";
 
 interface FilterButtonProps {
   onClick?: () => void;
@@ -16,22 +17,22 @@ const FilterButton = ({ onClick }: FilterButtonProps) => {
         gap: 0.75,
         px: 1.5,
         height: 36,
-        border: "1px solid #E5E7EB",
+        border: `1px solid ${COLORS.BORDER.LIGHT}`,
         borderRadius: "8px",
-        bgcolor: "#fff",
+        bgcolor: COLORS.COMMON.WHITE,
         cursor: "pointer",
         transition: "0.2s",
 
         "&:hover": {
-          borderColor: "#D1D5DB",
-          bgcolor: "#FAFAFA",
+          borderColor: COLORS.BORDER.DEFAULT,
+          bgcolor: COLORS.BACKGROUND.HEADER,
         },
       }}
     >
       <FilterAlt
         sx={{
           fontSize: 16,
-          color: "#6B7280",
+          color: COLORS.TEXT.SECONDARY,
         }}
       />
 
@@ -39,7 +40,7 @@ const FilterButton = ({ onClick }: FilterButtonProps) => {
         sx={{
           fontSize: 13,
           fontWeight: 500,
-          color: "#374151",
+          color: COLORS.TEXT.PRIMARY,
         }}
       >
         Filters
@@ -48,7 +49,7 @@ const FilterButton = ({ onClick }: FilterButtonProps) => {
       <KeyboardArrowDownIcon
         sx={{
           fontSize: 18,
-          color: "#6B7280",
+          color: COLORS.TEXT.SECONDARY,
         }}
       />
     </Box>

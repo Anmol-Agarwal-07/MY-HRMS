@@ -12,6 +12,7 @@ import {
 
 // Types
 import type { Role } from "@/types/roles";
+import { COLORS } from "@/themes";
 
 export interface AllRolePermissions {
   roleId: string;
@@ -87,7 +88,7 @@ const PermissionTable = ({
   return (
     <Table>
       <TableHead>
-        <TableRow sx={{ background: "#FAFAFA" }}>
+        <TableRow sx={{ background: COLORS.BACKGROUND.HEADER }}>
           <TableCell sx={{ fontWeight: 700, width: 220 }}>Role</TableCell>
           {module.permissions.map((permission) => (
             <TableCell
@@ -115,7 +116,7 @@ const PermissionTable = ({
               hover
               sx={{
                 "&:hover": {
-                  background: "#FFF",
+                  background: COLORS.BACKGROUND.PAPER,
                 },
               }}
             >

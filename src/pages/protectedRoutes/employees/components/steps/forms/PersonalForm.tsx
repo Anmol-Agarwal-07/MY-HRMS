@@ -9,6 +9,7 @@ import { useUpdateEmployee } from "@/hooks/employees/useUpdateEmployee";
 import { useNavigate, useParams } from "react-router-dom";
 import { useGetEmployeeById } from "@/hooks/employees/useGetEmployeeById";
 import type { StepCommonProps } from "@/types/steps";
+import { COLORS } from "@/themes";
 
 export interface PersonalFormValues {
   id?: number;
@@ -134,7 +135,7 @@ const PersonalForm = ({ onNext, isLastStep }: StepCommonProps) => {
               borderRadius: "12px",
               border: "1px solid",
               borderColor: "grey.200",
-              backgroundColor: "#fafafa",
+              backgroundColor: COLORS.BACKGROUND.HEADER,
             }}
           >
             <Box

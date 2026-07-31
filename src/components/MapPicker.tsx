@@ -13,6 +13,7 @@ import L, {
   type LatLngTuple,
 } from "leaflet";
 import "leaflet/dist/leaflet.css";
+import { COLORS } from "@/themes";
 
 const defaultIcon = L.icon({
   iconRetinaUrl:
@@ -169,7 +170,7 @@ const MapPicker = ({ value, onChange }: Props) => {
           style={{
             position: "absolute",
             width: "100%",
-            background: "#fff",
+            background: COLORS.BACKGROUND.PAPER,
             border: "1px solid #ccc",
             maxHeight: "200px",
             overflowY: "auto",

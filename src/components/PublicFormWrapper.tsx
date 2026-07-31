@@ -1,7 +1,9 @@
 import type { ComponentType } from "react";
-import { FlyingPlane, SpiceJetLogo, bgImage } from "@/assets";
+import { Box, Paper, Typography } from "@mui/material";
+import { bgOfficeLandscape, favIcon } from "@/assets";
+import { SHADOWS, COLORS } from "@/themes";
 
-interface PublicFormWrapper {
+interface PublicFormWrapperProps {
   heading: string;
   subHeading: string;
   FormComponent: ComponentType;
@@ -11,48 +13,123 @@ const PublicFormWrapper = ({
   heading,
   subHeading,
   FormComponent,
-}: PublicFormWrapper) => {
+}: PublicFormWrapperProps) => {
   return (
-    <div
-      className="
-        h-screen w-screen
-        overflow-hidden
-        bg-no-repeat bg-cover
-        flex items-center
-        justify-center lg:justify-end
-        p-4 sm:p-8 lg:pr-10
-      "
-      style={{ backgroundImage: `url(${bgImage})` }}
+    <Box
+      sx={{
+        width: "100vw",
+        height: "100vh",
+        display: "flex",
+        justifyContent: {
+          xs: "center",
+          lg: "flex-end",
+        },
+        alignItems: "center",
+        px: {
+          xs: 2,
+          sm: 4,
+          lg: 5,
+        },
+        backgroundImage: `url(${bgOfficeLandscape})`,
+        backgroundRepeat: "no-repeat",
+        backgroundSize: "cover",
+        backgroundPosition: "center",
+        overflow: "hidden",
+      }}
     >
-      <div
-        className="
-          bg-white/90
-          rounded-2xl shadow-2xl
-          flex flex-col relative
-          w-102.5
-          max-h-[90vh]
-          overflow-hidden
-        "
+      <Paper
+        sx={{
+          width: 410,
+          maxHeight: "90vh",
+          borderRadius: 4,
+          backgroundColor: "rgba(255,255,255,0.92)",
+          boxShadow: SHADOWS.LG,
+          display: "flex",
+          flexDirection: "column",
+          overflow: "hidden",
+          p: 4,
+        }}
       >
-        <div className="relative px-6 pt-6 pb-4 sm:px-8 z-10">
-          <div className="flex justify-center">
-            <SpiceJetLogo width="170" />
-          </div>
-          <div className="absolute right-0 top-20 pointer-events-none">
-            <FlyingPlane width="180" height="50" />
-          </div>
-        </div>
-        <div className="flex overflow-y-auto px-6 mt-6 pb-4 flex-col">
-          <h2 className="text-2xl sm:text-3xl font-semibold text-center">
-            {heading}
-          </h2>
-          <p className="text-sm mt-1 text-center">{subHeading}</p>
-          <div className="mt-4 py-3 px-5">
-            <FormComponent />
-          </div>
-        </div>
-      </div>
-    </div>
+        <Box
+          display="flex"
+          justifyContent="center"
+          alignItems="center"
+          gap={2}
+          mb={2}
+        >
+          <Box
+            component="img"
+            src={favIcon}
+            alt="People Hub Logo"
+            sx={{
+              width: 56,
+              height: 56,
+              objectFit: "contain",
+            }}
+          />
+
+          <Box>
+            <Typography
+              variant="h5"
+              sx={{
+                fontWeight: 700,
+                color: COLORS.BRAND.PRIMARY,
+                lineHeight: 1.1,
+                letterSpacing: 0.5,
+              }}
+            >
+              People Hub
+            </Typography>
+
+            <Typography
+              variant="body2"
+              sx={{
+                color: COLORS.TEXT.SECONDARY,
+                fontWeight: 600,
+                letterSpacing: 2,
+                textTransform: "uppercase",
+              }}
+            >
+              DigiStorm
+            </Typography>
+          </Box>
+        </Box>
+
+        <Typography
+          variant="h4"
+          textAlign="center"
+          fontWeight={700}
+          gutterBottom
+          sx={{
+            color: COLORS.BRAND.PRIMARY,
+          }}
+        >
+          {heading}
+        </Typography>
+
+        <Typography
+          variant="body2"
+          textAlign="center"
+          mb={3}
+          sx={{
+            color: COLORS.TEXT.SECONDARY,
+          }}
+        >
+          {subHeading}
+        </Typography>
+
+        <Box
+          sx={{
+            flex: "1 1 auto",
+            overflowY: "auto",
+            minHeight: 0,
+            pr: 0.5,
+          }}
+        >
+          <FormComponent />
+        </Box>
+      </Paper>
+    </Box>
   );
 };
 

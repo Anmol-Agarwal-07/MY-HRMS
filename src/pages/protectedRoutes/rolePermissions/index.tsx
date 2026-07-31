@@ -36,6 +36,7 @@ import { useGetRoles } from "@/hooks/roles/useGetRoles";
 
 // Local
 import { modules } from "./constants";
+import { COLORS } from "@/themes";
 
 const createPermissionMap = (
   allPermissions: AllRolePermissions[],
@@ -157,7 +158,7 @@ const RolePermissions = () => {
     <Box px={4}>
       <Box
         sx={{
-          background: "#fff",
+          background: COLORS.BACKGROUND.PAPER,
           borderRadius: "16px",
           boxShadow: "0px 2px 12px rgba(0,0,0,0.03)",
           overflow: "hidden",
@@ -207,11 +208,11 @@ const RolePermissions = () => {
               width: 8,
             },
             "&::-webkit-scrollbar-thumb": {
-              backgroundColor: "#D9D9D9",
+              backgroundColor: COLORS.ROLE_PERMISSION_ACCORDION.SCROLLBAR_THUMB,
               borderRadius: 10,
             },
             "&::-webkit-scrollbar-track": {
-              backgroundColor: "#F5F5F5",
+              backgroundColor: COLORS.ROLE_PERMISSION_ACCORDION.SCROLLBAR_TRACK,
             },
           }}
         >
@@ -228,7 +229,7 @@ const RolePermissions = () => {
                 elevation={0}
                 sx={{
                   mb: 2,
-                  border: "1px solid #ECECEC",
+                  border: `1px solid ${COLORS.ROLE_PERMISSION_ACCORDION.BORDER}`,
                   borderRadius: "16px !important",
                   overflow: "hidden",
                   boxShadow: "0 1px 4px rgba(0,0,0,.04)",
@@ -247,9 +248,12 @@ const RolePermissions = () => {
                   sx={{
                     minHeight: 78,
                     px: 3,
-                    background: "#FCFCFC",
+                    background:
+                      COLORS.ROLE_PERMISSION_ACCORDION.SUMMARY_BACKGROUND,
                     borderBottom:
-                      expanded === module.name ? "1px solid #ECECEC" : "none",
+                      expanded === module.name
+                        ? `1px solid ${COLORS.ROLE_PERMISSION_ACCORDION.BORDER}`
+                        : "none",
 
                     "& .MuiAccordionSummary-content": {
                       margin: "16px 0",

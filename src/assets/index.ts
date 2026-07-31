@@ -1,9 +1,7 @@
 export { default as bgImage } from "./bgImage.png";
 export { default as favIcon } from "./favIcon.png";
 export { default as userImage } from "./userImage.png";
-export { default as FavIcon } from "./FavIcon";
-export { default as FlyingPlane } from "./FlyingPlane";
 export { default as HomeIcon } from "./HomeIcon";
 export { default as NotificationBell } from "./NotificationBell";
-export { default as SpiceJetLogo } from "./SpiceJetLogo";
 export { default as UmbrellaIcon } from "./UmbrellaIcon";
+export { default as bgOfficeLandscape } from "./bgOfficeLandscape.png";

@@ -6,7 +6,7 @@ import { createBrowserRouter, RouterProvider } from "react-router-dom";
 
 import "react-toastify/dist/ReactToastify.css";
 
-import theme from "./theme";
+import { theme } from "./themes";
 import { routes } from "./routes";
 import ErrorBoundaryWrapper from "./components/ErrorBoundary";
 

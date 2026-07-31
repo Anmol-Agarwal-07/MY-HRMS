@@ -13,6 +13,7 @@ import type {
 
 import { useGetEmployeeEmergencyContacts } from "@/hooks/employees/useGetEmployeeEmergencyContacts";
 import { useAddEmployee } from "@/hooks/employees/useAddEmployee";
+import { COLORS } from "@/themes";
 // import { useGetEmployeeById } from "@/hooks/employees/useGetEmployeeById";
 
 export interface EmergencyFormValues {
@@ -134,7 +135,7 @@ const EmergencyContactsForm = ({ onNext, isLastStep }: StepCommonProps) => {
               borderRadius: 2,
               border: "1px solid",
               borderColor: "grey.200",
-              backgroundColor: "#fafafa",
+              backgroundColor: COLORS.BACKGROUND.HEADER,
             }}
           >
             <Typography fontWeight={600} mb={2}>
@@ -169,7 +170,7 @@ const EmergencyContactsForm = ({ onNext, isLastStep }: StepCommonProps) => {
               borderRadius: 2,
               border: "1px solid",
               borderColor: "grey.200",
-              backgroundColor: "#fafafa",
+              backgroundColor: COLORS.BACKGROUND.HEADER,
             }}
           >
             <Typography fontWeight={600} mb={2}>

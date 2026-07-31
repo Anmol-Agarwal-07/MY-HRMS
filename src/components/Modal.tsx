@@ -1,3 +1,4 @@
+import { COLORS } from "@/themes";
 import { Box, Portal, Backdrop, useMediaQuery, useTheme } from "@mui/material";
 import type { SxProps, Theme } from "@mui/material/styles";
 import { useEffect, useRef } from "react";
@@ -110,7 +111,7 @@ const Modal = ({
         ref={modalRef}
         sx={{
           zIndex: 1201,
-          backgroundColor: "#fff",
+          backgroundColor: COLORS.BACKGROUND.PAPER,
           borderRadius: "5px",
           boxShadow: "0 10px 30px rgba(0,0,0,0.15)",
           maxWidth: "90vw",

@@ -1,6 +1,7 @@
 import { Tabs, Tab, Box } from "@mui/material";
 import { useNavigate, useLocation } from "react-router-dom";
 import { useMemo } from "react";
+import { COLORS } from "@/themes";
 
 const homeTabNames = ["Overview", "Dashboard", "Calendar"];
 const leaveTrackerTabNames = [
@@ -18,7 +19,7 @@ const TopNavBar = () => {
 
   const tabNames = useMemo(
     () => (isHome ? homeTabNames : leaveTrackerTabNames),
-    [isHome]
+    [isHome],
   );
 
   // 👇 derive active tab from URL
@@ -37,7 +38,7 @@ const TopNavBar = () => {
     <Box
       sx={{
         height: "31px",
-        backgroundColor: "#fff",
+        backgroundColor: COLORS.BACKGROUND.PAPER,
         boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
         display: "flex",
         alignItems: "center",

@@ -1,3 +1,4 @@
+import { COLORS } from "@/themes";
 import { Tabs, Tab, Box } from "@mui/material";
 import { useNavigate, useLocation } from "react-router-dom";
 
@@ -18,7 +19,7 @@ const LeaveTrackerTabs = () => {
     <Box
       sx={{
         height: 31,
-        bgcolor: "#fff",
+        bgcolor: COLORS.BACKGROUND.PAPER,
         boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
         display: "flex",
         alignItems: "center",

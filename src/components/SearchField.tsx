@@ -2,6 +2,7 @@ import CloseIcon from "@mui/icons-material/Close";
 import SearchIcon from "@mui/icons-material/Search";
 import InputAdornment from "@mui/material/InputAdornment";
 import { TextField, type TextFieldProps } from "@mui/material";
+import { useTheme } from "@mui/material/styles";
 
 interface SearchFieldProps extends Omit<TextFieldProps, "value" | "onChange"> {
   value: string;
@@ -9,6 +10,8 @@ interface SearchFieldProps extends Omit<TextFieldProps, "value" | "onChange"> {
 }
 
 const SearchField = ({ value, onChange, sx, ...props }: SearchFieldProps) => {
+  const theme = useTheme();
+
   return (
     <TextField
       value={value}
@@ -16,7 +19,7 @@ const SearchField = ({ value, onChange, sx, ...props }: SearchFieldProps) => {
       placeholder="Search"
       size="small"
       sx={{
-        bgcolor: "#fff",
+        bgcolor: theme.palette.common.white,
         ...sx,
       }}
       slotProps={{
@@ -26,7 +29,7 @@ const SearchField = ({ value, onChange, sx, ...props }: SearchFieldProps) => {
               <SearchIcon
                 sx={{
                   fontSize: 18,
-                  color: "#6B7280",
+                  color: theme.palette.text.secondary,
                 }}
               />
             </InputAdornment>
@@ -37,10 +40,11 @@ const SearchField = ({ value, onChange, sx, ...props }: SearchFieldProps) => {
                 onClick={() => onChange("")}
                 sx={{
                   fontSize: 14,
-                  color: "#6B7280",
+                  color: theme.palette.text.secondary,
                   cursor: "pointer",
+                  transition: "color 0.2s",
                   "&:hover": {
-                    color: "#111827",
+                    color: theme.palette.text.primary,
                   },
                 }}
               />

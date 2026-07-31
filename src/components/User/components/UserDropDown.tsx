@@ -6,6 +6,7 @@ import { useNavigate } from "react-router-dom";
 import { PATHS } from "@/routes";
 import { useCurrentUser } from "@/hooks/users/useCurrentUser";
 import ChangePasswordForm from "@/components/User/components/ChangePasswordForm";
+import { COLORS } from "@/themes";
 
 interface InfoRowProps {
   label: string;
@@ -81,27 +82,37 @@ const UserDropDown = () => {
             </button>
           </Stack>
         </Stack>
-        <Box p="10px" bgcolor="#f5f6fb">
-          <Box p="10px" sx={{ background: "white" }} borderRadius="5px">
+
+        <Box p="10px" bgcolor={COLORS.BACKGROUND.SURFACE}>
+          <Box
+            p="10px"
+            sx={{ background: COLORS.COMMON.WHITE }}
+            borderRadius="5px"
+          >
             <Stack spacing="7px">
               <Typography fontSize="16px" fontWeight={500}>
                 About
               </Typography>
+
               <Box
                 sx={{
                   maxHeight: "calc(100vh - 300px)",
                   overflowY: "auto",
                   pr: 1,
+
                   "&::-webkit-scrollbar": {
                     width: "6px",
                   },
+
                   "&::-webkit-scrollbar-thumb": {
-                    backgroundColor: "#c1c1c1",
+                    backgroundColor: COLORS.BORDER.DEFAULT,
                     borderRadius: "8px",
                   },
+
                   "&::-webkit-scrollbar-thumb:hover": {
-                    backgroundColor: "#a8a8a8",
+                    backgroundColor: COLORS.BORDER.DARK,
                   },
+
                   "&::-webkit-scrollbar-track": {
                     backgroundColor: "transparent",
                   },
@@ -121,6 +132,7 @@ const UserDropDown = () => {
           </Box>
         </Box>
       </Box>
+
       <ChangePasswordForm
         open={isChangePasswordOpen}
         setIsChangePasswordOpen={setIsChangePasswordOpen}

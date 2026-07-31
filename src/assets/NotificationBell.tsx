@@ -1,6 +1,7 @@
 import { Badge, IconButton } from "@mui/material";
 import NotificationsOutlinedIcon from "@mui/icons-material/NotificationsOutlined";
 import { useTheme } from "@mui/material/styles";
+import { COLORS } from "@/themes";
 
 interface NotificationBellProps {
   count?: number;
@@ -14,7 +15,7 @@ const NotificationBell = ({ count = 0 }: NotificationBellProps) => {
       sx={{
         width: 40,
         height: 40,
-        color: "#3F3F46",
+        color: COLORS.NOTIFICATION_BELL_ICON.COLOR,
         "&:hover": {
           bgcolor: "transparent",
         },
@@ -30,7 +31,7 @@ const NotificationBell = ({ count = 0 }: NotificationBellProps) => {
         sx={{
           "& .MuiBadge-badge": {
             backgroundColor: theme.palette.primary.main,
-            color: "#FFFFFF",
+            color: COLORS.BACKGROUND.PAPER,
             width: 16,
             height: 16,
             minWidth: 16,

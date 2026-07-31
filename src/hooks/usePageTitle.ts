@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
-const DEFAULT_TITLE = "HRMS";
+const DEFAULT_TITLE = "PeopleHub";
 
 export const usePageTitle = () => {
   const { pathname } = useLocation();

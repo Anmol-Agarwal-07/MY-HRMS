@@ -10,7 +10,7 @@ const Loader = ({ size = 32 }: LoaderProps) => {
       <CircularProgress
         size={size}
         sx={{
-          color: "#D2292E",
+          color: (theme) => theme.palette.primary.main,
         }}
       />
     </div>

@@ -1,4 +1,5 @@
 import { Box, Typography } from "@mui/material";
+import { COLORS } from "@/themes";
 
 interface StatusChipProps {
   active: boolean;
@@ -12,8 +13,10 @@ const StatusChip = ({ active }: StatusChipProps) => (
       gap: 0.6,
       p: 1,
       borderRadius: "6px",
-      bgcolor: active ? "#EAF8F0" : "#FCECEC",
-      border: `1px solid ${active ? "#D4F1DF" : "#F6D1D1"}`,
+      bgcolor: active ? COLORS.STATUS.SUCCESS_BG : COLORS.STATUS.ERROR_BG,
+      border: `1px solid ${
+        active ? COLORS.STATUS.SUCCESS_BG : COLORS.STATUS.ERROR_BG
+      }`,
       width: "fit-content",
     }}
   >
@@ -22,14 +25,15 @@ const StatusChip = ({ active }: StatusChipProps) => (
         width: 6,
         height: 6,
         borderRadius: "50%",
-        bgcolor: active ? "#22C55E" : "#EF4444",
+        bgcolor: active ? COLORS.STATUS.SUCCESS : COLORS.STATUS.ERROR,
       }}
     />
+
     <Typography
       sx={{
         fontSize: 12,
         fontWeight: 500,
-        color: active ? "#16A34A" : "#D32F2F",
+        color: active ? COLORS.STATUS.SUCCESS : COLORS.STATUS.ERROR,
         lineHeight: 1,
       }}
     >

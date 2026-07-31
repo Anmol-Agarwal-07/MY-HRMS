@@ -22,6 +22,7 @@ import {
 import Loader from "@/components/Loader";
 import DeleteOutline from "@mui/icons-material/DeleteOutline";
 import EditOutlined from "@mui/icons-material/EditOutlined";
+import { COLORS, SHADOWS } from "@/themes";
 
 export type Order = "asc" | "desc";
 
@@ -92,10 +93,10 @@ function DataTable<T extends { id?: number | string; name?: string }>({
         sx={{
           flex: 1,
           overflow: "auto",
-          backgroundColor: "#fff",
-          border: "1px solid #F0F0F0",
+          backgroundColor: "background.paper",
+          border: (theme) => `1px solid ${theme.palette.divider}`,
+          boxShadow: SHADOWS.SM,
           borderRadius: "12px 12px 0px 0px",
-          boxShadow: "0px 2px 12px rgba(0,0,0,0.03)",
 
           "&::-webkit-scrollbar": {
             width: 6,
@@ -103,7 +104,7 @@ function DataTable<T extends { id?: number | string; name?: string }>({
           },
 
           "&::-webkit-scrollbar-thumb": {
-            background: "#D9D9D9",
+            background: COLORS.TABLE.SCROLLBAR,
             borderRadius: 10,
           },
         }}
@@ -124,8 +125,8 @@ function DataTable<T extends { id?: number | string; name?: string }>({
                   align={column.align}
                   sx={{
                     fontWeight: 600,
-                    backgroundColor: "#fafafa",
-                    color: "#6B7280",
+                    backgroundColor: COLORS.TABLE.HEADER,
+                    color: "text.secondary",
                   }}
                 >
                   {column.sortable ? (
@@ -146,8 +147,8 @@ function DataTable<T extends { id?: number | string; name?: string }>({
                   align="center"
                   sx={{
                     fontWeight: 600,
-                    backgroundColor: "#fafafa",
-                    color: "#6B7280",
+                    backgroundColor: COLORS.TABLE.HEADER,
+                    color: "text.secondary",
                   }}
                 >
                   ACTIONS
@@ -201,7 +202,7 @@ function DataTable<T extends { id?: number | string; name?: string }>({
                   key={(row.id ?? index) as string}
                   sx={{
                     cursor: onRowClick ? "pointer" : "default",
-                    "&:hover": { backgroundColor: "#fff5f5" },
+                    "&:hover": { backgroundColor: COLORS.TABLE.ROW_HOVER },
                     "&:last-child td, &:last-child th": { borderBottom: 0 },
                   }}
                   onClick={() => onRowClick?.(row)}
@@ -222,7 +223,7 @@ function DataTable<T extends { id?: number | string; name?: string }>({
                         <Tooltip title="Edit">
                           <Box
                             sx={{
-                              border: "1px solid #CFCFCF",
+                              border: `1px solid ${COLORS.BUTTON.EDIT_BORDER}`,
                               p: 0.25,
                               borderRadius: "12px",
                             }}
@@ -236,7 +237,7 @@ function DataTable<T extends { id?: number | string; name?: string }>({
                               }}
                               disableRipple
                               sx={{
-                                color: "#737373",
+                                color: "text.secondary",
                               }}
                             >
                               <EditOutlined fontSize="medium" />
@@ -248,7 +249,7 @@ function DataTable<T extends { id?: number | string; name?: string }>({
                         <Tooltip title="Delete">
                           <Box
                             sx={{
-                              border: "1px solid #F5C1C1",
+                              border: `1px solid ${COLORS.BUTTON.DELETE_BORDER}`,
                               p: 0.25,
                               borderRadius: "12px",
                             }}
@@ -261,7 +262,7 @@ function DataTable<T extends { id?: number | string; name?: string }>({
                               }}
                               disableRipple
                               sx={{
-                                color: "primary.main",
+                                color: COLORS.STATUS.ERROR,
                               }}
                             >
                               <DeleteOutline fontSize="medium" />
@@ -283,12 +284,12 @@ function DataTable<T extends { id?: number | string; name?: string }>({
         justifyContent="space-between"
         px={2}
         py={1}
-        border="1px solid #F0F0F0"
+        border={`1px solid ${COLORS.TABLE.FOOTER_BORDER}`}
         borderTop="none"
         borderRadius="0 0 12px 12px"
-        bgcolor="#fff"
+        bgcolor="background.paper"
       >
-        <Typography fontSize={14} color="#737373">
+        <Typography fontSize={14} color="text.secondary">
           Showing {page * rowsPerPage + 1} to{" "}
           {Math.min((page + 1) * rowsPerPage, totalCount)} of {totalCount}{" "}
           Results

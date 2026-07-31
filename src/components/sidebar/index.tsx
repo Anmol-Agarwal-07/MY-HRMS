@@ -3,7 +3,9 @@ import { favIcon } from "@/assets";
 import { NavLink } from "react-router-dom";
 import { ArrowForwardIos, ArrowBackIosNew } from "@mui/icons-material";
 import { Typography, Box, IconButton, Tooltip } from "@mui/material";
+import { alpha } from "@mui/material/styles";
 import { sideMenuItems } from "./SideMenuItems";
+import { COLORS, SHADOWS } from "@/themes";
 
 const Sidebar = () => {
   const [collapsed, setCollapsed] = useState(true);
@@ -12,10 +14,10 @@ const Sidebar = () => {
     <Box
       sx={{
         minWidth: collapsed ? 80 : 240,
-        bgcolor: "#FFFFFF",
+        bgcolor: COLORS.SIDEBAR.BACKGROUND,
         height: "100%",
-        borderRight: "1px solid #F0F0F0",
-        boxShadow: "0px 4px 20px rgba(0,0,0,0.04)",
+        borderRight: `1px solid ${COLORS.SIDEBAR.BORDER}`,
+        boxShadow: SHADOWS.SM,
         transition: "all .3s ease",
       }}
     >
@@ -28,8 +30,8 @@ const Sidebar = () => {
             justifyContent: collapsed ? "center" : "flex-start",
             px: 2.5,
             py: 2.5,
-            borderBottom: "1px solid #F4F4F4",
-            bgcolor: "#fff",
+            borderBottom: `1px solid ${COLORS.SIDEBAR.HEADER_BORDER}`,
+            bgcolor: COLORS.SIDEBAR.BACKGROUND,
           }}
         >
           <Box
@@ -41,23 +43,25 @@ const Sidebar = () => {
             <Box
               component="img"
               src={favIcon}
-              alt="fav-icon"
-              sx={{ width: 32, height: 32 }}
+              alt="People Hub Logo"
+              sx={{
+                width: 32,
+                height: 32,
+              }}
             />
             {!collapsed && (
               <Typography
                 sx={{
                   fontSize: 17,
                   fontWeight: 700,
-                  color: "#E9272F",
+                  color: "primary.main",
                   letterSpacing: ".2px",
                 }}
               >
-                SpiceJet-HRMS
+                People Hub
               </Typography>
             )}
           </Box>
-
           <IconButton
             onClick={() => setCollapsed(!collapsed)}
             sx={{
@@ -67,12 +71,12 @@ const Sidebar = () => {
               transform: "translateY(-50%)",
               width: 28,
               height: 28,
-              bgcolor: "#fff",
-              color: "#666",
-              border: "1px solid #ECECEC",
-              boxShadow: "0 4px 10px rgba(0,0,0,.08)",
+              bgcolor: COLORS.SIDEBAR.BACKGROUND,
+              color: "text.secondary",
+              border: `1px solid ${COLORS.SIDEBAR.TOGGLE_BORDER}`,
+              boxShadow: SHADOWS.MD,
               "&:hover": {
-                bgcolor: "#fff",
+                bgcolor: COLORS.SIDEBAR.BACKGROUND,
               },
             }}
           >
@@ -106,26 +110,26 @@ const Sidebar = () => {
                   justifyContent: collapsed ? "center" : "flex-start",
                   gap: 1.75,
                   px: collapsed ? 0 : 2,
-                  py: 1.6, // was 1.25
+                  py: 1.6,
                   minHeight: 52,
                   borderRadius: "10px",
-                  color: "#6B7280",
+                  color: "text.secondary",
                   textDecoration: "none",
                   position: "relative",
                   transition: ".25s",
 
                   "& svg": {
                     fontSize: 20,
-                    color: "#8A8A8A",
+                    color: COLORS.SIDEBAR.ITEM_ICON,
                     transition: ".25s",
                   },
 
                   "&.active": {
-                    bgcolor: "#FFF3F4",
-                    color: "#E9272F",
+                    bgcolor: (theme) => alpha(theme.palette.primary.main, 0.08),
+                    color: "primary.main",
 
                     "& svg": {
-                      color: "#E9272F",
+                      color: "primary.main",
                     },
 
                     "&::before": {
@@ -136,15 +140,15 @@ const Sidebar = () => {
                       bottom: 0,
                       width: 3,
                       borderRadius: "0 3px 3px 0",
-                      bgcolor: "#E9272F",
+                      bgcolor: "primary.main",
                     },
                   },
 
                   "&:hover": {
-                    bgcolor: "#FAFAFA",
+                    bgcolor: COLORS.SIDEBAR.ITEM_HOVER,
 
                     "& svg": {
-                      color: "#E9272F",
+                      color: "primary.main",
                     },
                   },
                 }}
@@ -169,15 +173,17 @@ const Sidebar = () => {
                 key={item.label}
                 title={item.label}
                 placement="right"
-                PopperProps={{
-                  modifiers: [
-                    {
-                      name: "offset",
-                      options: {
-                        offset: [0, -15], // Moves it 20px further away from the anchor
+                slotProps={{
+                  popper: {
+                    modifiers: [
+                      {
+                        name: "offset",
+                        options: {
+                          offset: [0, -15],
+                        },
                       },
-                    },
-                  ],
+                    ],
+                  },
                 }}
               >
                 {content}

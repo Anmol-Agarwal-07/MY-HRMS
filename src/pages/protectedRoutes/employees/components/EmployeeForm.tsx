@@ -1,4 +1,3 @@
-// React
 import { useEffect, useMemo } from "react";
 
 // Third-party libraries
@@ -7,6 +6,7 @@ import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 
 // Local
 import { steps } from "./steps";
+import { COLORS } from "@/themes";
 
 const EmployeeForm = () => {
   const { id } = useParams();
@@ -58,7 +58,7 @@ const EmployeeForm = () => {
   return (
     <Box
       sx={{
-        backgroundColor: "#f8fafc",
+        backgroundColor: COLORS.BACKGROUND.SURFACE,
         py: 4,
         height: "100%",
       }}
@@ -102,8 +102,12 @@ const EmployeeForm = () => {
                         ? "rgba(25,118,210,0.08)"
                         : "transparent",
                       border: "1px solid",
-                      borderColor: isActive ? "primary.main" : "grey.300",
-                      color: isActive ? "primary.main" : "text.secondary",
+                      borderColor: isActive
+                        ? COLORS.BRAND.PRIMARY
+                        : COLORS.BORDER.DEFAULT,
+                      color: isActive
+                        ? COLORS.BRAND.PRIMARY
+                        : COLORS.TEXT.SECONDARY,
                       transition: "all 0.25s ease",
                     }}
                   >
@@ -117,12 +121,17 @@ const EmployeeForm = () => {
                       fontSize={12}
                       fontWeight={600}
                       sx={{
-                        backgroundColor: isActive ? "primary.main" : "grey.300",
-                        color: isActive ? "#fff" : "#555",
+                        backgroundColor: isActive
+                          ? COLORS.BRAND.PRIMARY
+                          : COLORS.BORDER.DEFAULT,
+                        color: isActive
+                          ? COLORS.COMMON.WHITE
+                          : COLORS.TEXT.SECONDARY,
                       }}
                     >
                       {index + 1}
                     </Box>
+
                     {step.label}
                   </Box>
                 }
@@ -135,14 +144,15 @@ const EmployeeForm = () => {
             );
           })}
         </Tabs>
+
         <Paper
           elevation={0}
           sx={{
             p: 4,
             borderRadius: "16px",
             border: "1px solid",
-            borderColor: "grey.200",
-            backgroundColor: "#fff",
+            borderColor: COLORS.BORDER.LIGHT,
+            backgroundColor: COLORS.COMMON.WHITE,
             boxShadow: "0 8px 24px rgba(0,0,0,0.04)",
             maxHeight: "calc(100vh - 200px)",
             overflowY: "auto",

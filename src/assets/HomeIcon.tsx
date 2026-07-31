@@ -1,3 +1,4 @@
+import { COLORS } from "@/themes";
 import * as React from "react";
 
 type HomeIconProps = React.SVGProps<SVGSVGElement> & {
@@ -5,7 +6,7 @@ type HomeIconProps = React.SVGProps<SVGSVGElement> & {
 };
 
 const HomeIcon: React.FC<HomeIconProps> = ({
-  fill = "#111111",
+  fill = COLORS.HOME_ICON.FILL,
   width = 24,
   height = 24,
   ...props

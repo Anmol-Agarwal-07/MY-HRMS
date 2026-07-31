@@ -1,0 +1,78 @@
+export const COLORS = {
+  BRAND: {
+    PRIMARY: "#2563A6",
+    PRIMARY_DARK: "#1E4E8C",
+  },
+  BACKGROUND: {
+    DEFAULT: "#FCFCFC",
+    PAPER: "#FFFFFF",
+    SURFACE: "#F5F7FA",
+    HEADER: "#FAFAFA",
+    HOVER: "#F8FAFC",
+  },
+
+  BORDER: {
+    DEFAULT: "#D1D5DB",
+    LIGHT: "#E5E7EB",
+    DARK: "#9CA3AF",
+  },
+
+  TEXT: {
+    PRIMARY: "#111827",
+    SECONDARY: "#6B7280",
+    PLACEHOLDER: "#212529",
+  },
+
+  TABLE: {
+    HEADER: "#FAFAFA",
+    ROW_HOVER: "#F8FAFC",
+    SCROLLBAR: "#D9D9D9",
+    FOOTER_BORDER: "#F0F0F0",
+  },
+
+  BUTTON: {
+    DELETE_BORDER: "#F5C1C1",
+    EDIT_BORDER: "#CFCFCF",
+  },
+
+  STATUS: {
+    SUCCESS: "#22C55E",
+    SUCCESS_BG: "#EAF8F0",
+
+    ERROR: "#D32F2F",
+    ERROR_BG: "#FCECEC",
+
+    WARNING: "#D97706",
+    WARNING_BG: "#FEF3C7",
+  },
+
+  COMMON: {
+    WHITE: "#FFFFFF",
+    BLACK: "#000000",
+  },
+
+  SIDEBAR: {
+    BACKGROUND: "#FFFFFF",
+    BORDER: "#F0F0F0",
+    HEADER_BORDER: "#F4F4F4",
+
+    ITEM_ICON: "#8A8A8A",
+    ITEM_HOVER: "#FAFAFA",
+
+    TOGGLE_BORDER: "#ECECEC",
+  },
+
+  HOME_ICON: {
+    FILL: "#111111",
+  },
+
+  NOTIFICATION_BELL_ICON: {
+    COLOR: "#3F3F46",
+  },
+  ROLE_PERMISSION_ACCORDION: {
+    SCROLLBAR_THUMB: "#D9D9D9",
+    SCROLLBAR_TRACK: "#F5F5F5",
+    BORDER: "#ECECEC",
+    SUMMARY_BACKGROUND: "#FCFCFC",
+  },
+} as const;

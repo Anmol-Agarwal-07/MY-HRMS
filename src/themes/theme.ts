@@ -1,31 +1,38 @@
-// theme.ts
 import { createTheme } from "@mui/material/styles";
-
-const PRIMARY = "#E9272F";
-const PRIMARY_DARK = "#c81f26";
+import { COLORS } from "./colors";
 
 const theme = createTheme({
   palette: {
     primary: {
-      main: PRIMARY,
-      dark: PRIMARY_DARK,
-      contrastText: "#FFFFFF",
+      main: COLORS.BRAND.PRIMARY,
+      dark: COLORS.BRAND.PRIMARY_DARK,
+      contrastText: COLORS.COMMON.WHITE,
     },
+
     secondary: {
-      main: "#6B7280",
-      contrastText: "#FFFFFF",
+      main: COLORS.TEXT.SECONDARY,
+      contrastText: COLORS.COMMON.WHITE,
     },
+
     error: {
-      main: "#D32F2F",
+      main: COLORS.STATUS.ERROR,
     },
+
+    success: {
+      main: COLORS.STATUS.SUCCESS,
+    },
+
     background: {
-      default: "#fcfcfc",
-      paper: "#F5F7FA",
+      default: COLORS.BACKGROUND.DEFAULT,
+      paper: COLORS.BACKGROUND.SURFACE,
     },
+
     text: {
-      primary: "#111827",
-      secondary: "#737373",
+      primary: COLORS.TEXT.PRIMARY,
+      secondary: COLORS.TEXT.SECONDARY,
     },
+
+    divider: COLORS.BORDER.DEFAULT,
   },
 
   shape: {
@@ -35,14 +42,17 @@ const theme = createTheme({
   typography: {
     fontFamily: `"Poppins", sans-serif`,
     fontSize: 14,
+
     body1: {
       fontSize: "14px",
       fontWeight: 400,
     },
+
     body2: {
       fontSize: "14px",
       fontWeight: 400,
     },
+
     button: {
       textTransform: "none",
       fontWeight: 500,
@@ -56,6 +66,7 @@ const theme = createTheme({
         fullWidth: true,
         color: "primary",
       },
+
       styleOverrides: {
         root: {
           height: 40,
@@ -65,15 +76,17 @@ const theme = createTheme({
           fontWeight: 500,
 
           "&.Mui-disabled": {
-            backgroundColor: "rgba(233, 39, 47, 0.6)",
-            color: "#FFFFFF",
+            backgroundColor: "rgba(30, 78, 140, 0.55)",
+            color: COLORS.COMMON.WHITE,
             cursor: "not-allowed",
           },
         },
+
         containedPrimary: {
-          backgroundColor: PRIMARY,
+          backgroundColor: COLORS.BRAND.PRIMARY,
+
           "&:hover": {
-            backgroundColor: PRIMARY_DARK,
+            backgroundColor: COLORS.BRAND.PRIMARY_DARK,
           },
         },
       },
@@ -82,9 +95,10 @@ const theme = createTheme({
     MuiTabs: {
       styleOverrides: {
         root: {
-          height: "31px",
-          minHeight: "31px",
+          height: 31,
+          minHeight: 31,
         },
+
         indicator: {
           display: "none",
         },
@@ -95,22 +109,25 @@ const theme = createTheme({
       defaultProps: {
         disableRipple: true,
       },
+
       styleOverrides: {
         root: {
           textTransform: "none",
-          minHeight: "31px",
-          height: "31px",
+          minHeight: 31,
+          height: 31,
           padding: "0 12px",
           fontWeight: 400,
           opacity: 1,
-          color: "#111827",
-          transition: "color 0.2s",
+          color: COLORS.TEXT.PRIMARY,
+          transition: "color .2s",
+
           "&.Mui-selected": {
             fontWeight: 500,
-            color: PRIMARY,
+            color: COLORS.BRAND.PRIMARY,
           },
+
           "&:hover": {
-            color: PRIMARY,
+            color: COLORS.BRAND.PRIMARY,
           },
         },
       },
@@ -126,33 +143,33 @@ const theme = createTheme({
     MuiOutlinedInput: {
       styleOverrides: {
         root: {
-          backgroundColor: "#FFFFFF",
-          borderRadius: "10px",
-          fontSize: "16px",
+          backgroundColor: COLORS.COMMON.WHITE,
+          borderRadius: 10,
+          fontSize: 16,
 
           "&.MuiInputBase-multiline": {
             padding: 0,
           },
 
           "& .MuiOutlinedInput-notchedOutline": {
-            borderColor: "#D1D5DB",
+            borderColor: COLORS.BORDER.DEFAULT,
           },
 
           "&:hover .MuiOutlinedInput-notchedOutline": {
-            borderColor: "#9CA3AF",
+            borderColor: COLORS.BORDER.DARK,
           },
 
           "&.Mui-focused .MuiOutlinedInput-notchedOutline": {
-            borderColor: PRIMARY,
+            borderColor: COLORS.BRAND.PRIMARY,
             borderWidth: 1,
           },
 
           "&.Mui-error .MuiOutlinedInput-notchedOutline": {
-            borderColor: "#D32F2F",
+            borderColor: COLORS.STATUS.ERROR,
           },
 
           "& .MuiInputBase-input::placeholder": {
-            color: "#212529",
+            color: COLORS.TEXT.PLACEHOLDER,
             opacity: 0.75,
           },
         },
@@ -166,9 +183,10 @@ const theme = createTheme({
     MuiIconButton: {
       styleOverrides: {
         root: {
-          color: "#6B7280",
+          color: COLORS.TEXT.SECONDARY,
+
           "&:hover": {
-            color: PRIMARY,
+            color: COLORS.BRAND.PRIMARY,
           },
         },
       },

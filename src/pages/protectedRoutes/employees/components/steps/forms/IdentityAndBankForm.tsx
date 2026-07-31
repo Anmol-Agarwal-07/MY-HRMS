@@ -14,6 +14,7 @@ import type {
 
 import { useGetEmployeeIdentityBank } from "@/hooks/employees/useGetEmployeeIdentityBank";
 import { useSaveEmployeeIdentityBank } from "@/hooks/employees/useSaveEmployeeIdentityBank";
+import { COLORS } from "@/themes";
 
 export interface IdentityBankFormValues {
   panNumber: string;
@@ -146,7 +147,7 @@ const IdentityAndBankForm = ({ onNext, isLastStep }: StepCommonProps) => {
               borderRadius: 2,
               border: "1px solid",
               borderColor: "grey.200",
-              backgroundColor: "#fafafa",
+              backgroundColor: COLORS.BACKGROUND.HEADER,
             }}
           >
             <Typography fontWeight={600} mb={2}>
@@ -187,7 +188,7 @@ const IdentityAndBankForm = ({ onNext, isLastStep }: StepCommonProps) => {
               borderRadius: 2,
               border: "1px solid",
               borderColor: "grey.200",
-              backgroundColor: "#fafafa",
+              backgroundColor: COLORS.BACKGROUND.HEADER,
             }}
           >
             <Typography fontWeight={600} mb={2}>
