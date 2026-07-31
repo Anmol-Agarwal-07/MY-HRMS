@@ -66,7 +66,7 @@ const Sidebar = () => {
             onClick={() => setCollapsed(!collapsed)}
             sx={{
               position: "absolute",
-              right: -12,
+              right: -14,
               top: "50%",
               transform: "translateY(-50%)",
               width: 28,

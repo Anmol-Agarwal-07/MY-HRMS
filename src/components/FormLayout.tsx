@@ -77,7 +77,6 @@ const FormLayout = ({
         </Button>
         <Button
           variant="contained"
-          color="error"
           type="submit"
           form={formId}
           disabled={disableSubmit || loading}
