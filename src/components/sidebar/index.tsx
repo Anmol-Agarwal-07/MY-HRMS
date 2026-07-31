@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { favIcon } from "@/assets";
+import { peopleHubLogo } from "@/assets";
 import { NavLink } from "react-router-dom";
 import { ArrowForwardIos, ArrowBackIosNew } from "@mui/icons-material";
 import { Typography, Box, IconButton, Tooltip } from "@mui/material";
@@ -42,17 +42,17 @@ const Sidebar = () => {
           >
             <Box
               component="img"
-              src={favIcon}
+              src={peopleHubLogo}
               alt="People Hub Logo"
               sx={{
-                width: 32,
-                height: 32,
+                width: 36,
+                height: 36,
               }}
             />
             {!collapsed && (
               <Typography
                 sx={{
-                  fontSize: 17,
+                  fontSize: 22,
                   fontWeight: 700,
                   color: "primary.main",
                   letterSpacing: ".2px",

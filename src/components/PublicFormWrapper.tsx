@@ -1,6 +1,6 @@
 import type { ComponentType } from "react";
 import { Box, Paper, Typography } from "@mui/material";
-import { bgOfficeLandscape, favIcon } from "@/assets";
+import { bgOfficeLandscape, peopleHubLogo } from "@/assets";
 import { SHADOWS, COLORS } from "@/themes";
 
 interface PublicFormWrapperProps {
@@ -59,11 +59,11 @@ const PublicFormWrapper = ({
         >
           <Box
             component="img"
-            src={favIcon}
+            src={peopleHubLogo}
             alt="People Hub Logo"
             sx={{
-              width: 56,
-              height: 56,
+              width: 60,
+              height: 60,
               objectFit: "contain",
             }}
           />
@@ -90,7 +90,7 @@ const PublicFormWrapper = ({
                 textTransform: "uppercase",
               }}
             >
-              DigiStorm
+              By DigiStorm
             </Typography>
           </Box>
         </Box>
