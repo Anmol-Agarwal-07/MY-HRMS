@@ -115,7 +115,7 @@ const Configuration = () => {
     : { ...defaultValues, companyProfileId: selectedCompanyProfileId || 0 };
 
   return (
-    <Box px={4}>
+    <Box p={2}>
       <PageCard>
         <Typography variant="h6" sx={{ mb: 2 }}>
           Company Configuration

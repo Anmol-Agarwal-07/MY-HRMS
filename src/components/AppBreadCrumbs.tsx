@@ -16,12 +16,15 @@ const AppBreadcrumbs = () => {
           md: 20,
         },
         overflow: "hidden",
-        whiteSpace: "nowrap",
+
         "& .MuiBreadcrumbs-ol": {
-          flexWrap: "nowrap",
+          flexWrap: "wrap",
+          rowGap: 0.5,
         },
+
         "& .MuiBreadcrumbs-li": {
           minWidth: 0,
+          maxWidth: "100%",
         },
       }}
     >
@@ -37,7 +40,8 @@ const AppBreadcrumbs = () => {
                 sm: 18,
                 md: 20,
               },
-              whiteSpace: "nowrap",
+              whiteSpace: "normal",
+              overflowWrap: "break-word",
               color: "black",
               fontWeight: 600,
             }}
@@ -54,7 +58,8 @@ const AppBreadcrumbs = () => {
                 sm: 18,
                 md: 20,
               },
-              whiteSpace: "nowrap",
+              whiteSpace: "normal",
+              overflowWrap: "break-word",
               cursor: "pointer",
               color: "black",
               opacity: 0.8,

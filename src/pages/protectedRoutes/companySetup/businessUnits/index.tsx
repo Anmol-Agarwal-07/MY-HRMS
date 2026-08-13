@@ -99,7 +99,7 @@ const BusinessUnits = () => {
   };
 
   return (
-    <Box px={4}>
+    <Box p={2}>
       <PageCard>
         <PageToolbar
           search={search}
@@ -110,7 +110,7 @@ const BusinessUnits = () => {
 
         <Box
           sx={{
-            height: "calc(100vh - 210px)",
+            height: "calc(100vh - 240px)",
             overflowX: "auto",
             pt: 2,
           }}
