@@ -66,6 +66,7 @@ const CostCenters = lazy(
 const Configuration = lazy(
   () => import("@/pages/protectedRoutes/companySetup/configuration"),
 );
+const Attendance = lazy(() => import("@/pages/protectedRoutes/attendance"));
 
 // Layouts
 const PublicLayout = lazy(() => import("@/pages/publicRoutes"));
@@ -96,9 +97,11 @@ export const PATHS = {
   EMPLOYEE_ADD: "/Employees/add",
   EMPLOYEE_EDIT: "/Employees/:id",
 
-  DEPARTMENTS: "/Departments",
-  DESIGNATIONS: "/Designations",
-  OFFICE_LOCATIONS: "/OfficeLocations",
+  ATTENDANCE: "/Attendance",
+
+  DEPARTMENTS: "Departments",
+  DESIGNATIONS: "Designations",
+  OFFICE_LOCATIONS: "OfficeLocations",
 
   COMPANY_SETUP: "/CompanySetup",
   COMPANY_PROFILE: "CompanyProfile",
@@ -284,11 +287,35 @@ export const routes: AppRouteObject[] = [
             },
           },
           {
+            path: PATHS.DEPARTMENTS,
+            element: <Departments />,
+            handle: {
+              title: "Departments",
+              subtitle: "Manage company departments",
+            },
+          },
+          {
+            path: PATHS.DESIGNATIONS,
+            element: <Designations />,
+            handle: {
+              title: "Designations",
+              subtitle: "Manage job titles",
+            },
+          },
+          {
             path: PATHS.COST_CENTERS,
             element: <CostCenters />,
             handle: {
               title: "Cost Centers",
               subtitle: "Manage cost centers",
+            },
+          },
+          {
+            path: PATHS.OFFICE_LOCATIONS,
+            element: <OfficeLocations />,
+            handle: {
+              title: "Office Locations",
+              subtitle: "Manage office locations",
             },
           },
           {
@@ -300,6 +327,43 @@ export const routes: AppRouteObject[] = [
             },
           },
         ],
+      },
+
+      {
+        path: PATHS.ATTENDANCE,
+        element: <Attendance />,
+        handle: {
+          title: "Attendance",
+          subtitle: "Track employee attendance",
+        },
+      },
+
+      {
+        path: "/Departments",
+        element: (
+          <Navigate
+            to={`${PATHS.COMPANY_SETUP}/${PATHS.DEPARTMENTS}`}
+            replace
+          />
+        ),
+      },
+      {
+        path: "/Designations",
+        element: (
+          <Navigate
+            to={`${PATHS.COMPANY_SETUP}/${PATHS.DESIGNATIONS}`}
+            replace
+          />
+        ),
+      },
+      {
+        path: "/OfficeLocations",
+        element: (
+          <Navigate
+            to={`${PATHS.COMPANY_SETUP}/${PATHS.OFFICE_LOCATIONS}`}
+            replace
+          />
+        ),
       },
 
       {
@@ -334,30 +398,6 @@ export const routes: AppRouteObject[] = [
             },
           },
         ],
-      },
-      {
-        path: PATHS.DESIGNATIONS,
-        element: <Designations />,
-        handle: {
-          title: "Designations",
-          subtitle: "Manage job titles",
-        },
-      },
-      {
-        path: PATHS.DEPARTMENTS,
-        element: <Departments />,
-        handle: {
-          title: "Departments",
-          subtitle: "Manage company departments",
-        },
-      },
-      {
-        path: PATHS.OFFICE_LOCATIONS,
-        element: <OfficeLocations />,
-        handle: {
-          title: "Office Locations",
-          subtitle: "Manage office locations",
-        },
       },
     ],
   },

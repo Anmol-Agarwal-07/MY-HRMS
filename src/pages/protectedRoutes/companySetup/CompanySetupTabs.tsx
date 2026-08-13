@@ -1,13 +1,17 @@
+import { PATHS } from "@/routes";
 import { COLORS } from "@/themes";
 import { Tabs, Tab, Box } from "@mui/material";
 import { useNavigate, useLocation } from "react-router-dom";
 
 const tabs = [
-  { label: "Company Profile", route: "CompanyProfile" },
-  { label: "Branches", route: "Branches" },
-  { label: "Business Units", route: "BusinessUnits" },
-  { label: "Cost Centers", route: "CostCenters" },
-  { label: "Configuration", route: "Configuration" },
+  { label: "Company Profile", route: PATHS.COMPANY_PROFILE },
+  { label: "Branches", route: PATHS.BRANCHES },
+  { label: "Business Units", route: PATHS.BUSINESS_UNITS },
+  { label: "Departments", route: PATHS.DEPARTMENTS },
+  { label: "Designations", route: PATHS.DESIGNATIONS },
+  { label: "Cost Centers", route: PATHS.COST_CENTERS },
+  { label: "Office Locations", route: PATHS.OFFICE_LOCATIONS },
+  { label: "Configuration", route: PATHS.COMPANY_CONFIGURATION },
 ];
 
 const CompanySetupTabs = () => {
@@ -29,7 +33,9 @@ const CompanySetupTabs = () => {
     >
       <Tabs
         value={currentRoute}
-        onChange={(_, newRoute) => navigate(`/CompanySetup/${newRoute}`)}
+        onChange={(_, newRoute) =>
+          navigate(`${PATHS.COMPANY_SETUP}/${newRoute}`)
+        }
         sx={{
           "& .MuiTabs-flexContainer": {
             gap: "50px",
