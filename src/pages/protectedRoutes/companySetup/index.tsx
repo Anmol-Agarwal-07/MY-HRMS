@@ -1,13 +1,8 @@
-import { Outlet } from "react-router-dom";
+import TabbedPageLayout from "@/components/pageLayout/TabbedPageLayout";
 import CompanySetupTabs from "./CompanySetupTabs";
 
 const CompanySetupLayout = () => {
-  return (
-    <>
-      <CompanySetupTabs />
-      <Outlet />
-    </>
-  );
+  return <TabbedPageLayout tabs={<CompanySetupTabs />} />;
 };
 
 export default CompanySetupLayout;

@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { Box } from "@mui/material";
 
 import usePaginatedTable from "@/components/dataTable/usePaginatedData";
 import DataTable, { type Column } from "@/components/dataTable";
+import DataTableContainer from "@/components/pageLayout/DataTableContainer";
 import PageCard from "@/components/pageLayout/PageCard";
+import PageLayout from "@/components/pageLayout/PageLayout";
 import PageToolbar from "@/components/pageLayout/PageToolbar";
 
 import { getAllDesignations } from "@/api/services/designation/designationApis";
@@ -89,7 +90,7 @@ const Designations = () => {
   };
 
   return (
-    <Box p={2}>
+    <PageLayout sx={{ p: 2 }}>
       <PageCard>
         <PageToolbar
           search={search}
@@ -98,13 +99,7 @@ const Designations = () => {
           onAdd={() => openDesignationForm()}
         />
 
-        <Box
-          sx={{
-            height: "calc(100vh - 240px)",
-            overflowX: "auto",
-            pt: 2,
-          }}
-        >
+        <DataTableContainer>
           <DataTable<Designation>
             columns={columns}
             rows={rows}
@@ -128,7 +123,7 @@ const Designations = () => {
             onEditClick={openDesignationForm}
             onDeleteClick={handleDelete}
           />
-        </Box>
+        </DataTableContainer>
         {designationLayer.open && (
           <DesignationForm
             open={designationLayer.open}
@@ -137,7 +132,7 @@ const Designations = () => {
           />
         )}
       </PageCard>
-    </Box>
+    </PageLayout>
   );
 };
 

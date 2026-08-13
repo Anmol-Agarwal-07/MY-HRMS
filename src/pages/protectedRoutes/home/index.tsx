@@ -1,13 +1,8 @@
-import { Outlet } from "react-router-dom";
+import TabbedPageLayout from "@/components/pageLayout/TabbedPageLayout";
 import HomeTabs from "./HomeTabs";
 
 const HomeLayout = () => {
-  return (
-    <>
-      <HomeTabs />
-      <Outlet />
-    </>
-  );
+  return <TabbedPageLayout tabs={<HomeTabs />} />;
 };
 
 export default HomeLayout;

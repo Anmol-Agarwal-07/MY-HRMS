@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { Box } from "@mui/material";
 
 import usePaginatedTable from "@/components/dataTable/usePaginatedData";
 import DataTable, { type Column } from "@/components/dataTable";
+import DataTableContainer from "@/components/pageLayout/DataTableContainer";
 import PageCard from "@/components/pageLayout/PageCard";
+import PageLayout from "@/components/pageLayout/PageLayout";
 import PageToolbar from "@/components/pageLayout/PageToolbar";
 
 import { getAllDepartments } from "@/api/services/departments/departmentApis";
@@ -94,7 +95,7 @@ const Departments = () => {
   };
 
   return (
-    <Box p={2}>
+    <PageLayout sx={{ p: 2 }}>
       <PageCard>
         <PageToolbar
           search={search}
@@ -103,13 +104,7 @@ const Departments = () => {
           onAdd={() => openDepartmentForm()}
         />
 
-        <Box
-          sx={{
-            height: "calc(100vh - 240px)",
-            overflowX: "auto",
-            pt: 2,
-          }}
-        >
+        <DataTableContainer>
           <DataTable<Department>
             columns={columns}
             rows={rows}
@@ -133,7 +128,7 @@ const Departments = () => {
             onEditClick={openDepartmentForm}
             onDeleteClick={handleDelete}
           />
-        </Box>
+        </DataTableContainer>
 
         {departmentLayer.open && (
           <DepartmentForm
@@ -143,7 +138,7 @@ const Departments = () => {
           />
         )}
       </PageCard>
-    </Box>
+    </PageLayout>
   );
 };
 

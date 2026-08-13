@@ -79,6 +79,7 @@ function DataTable<T extends { id?: number | string; name?: string }>({
 
   const hasActions = !!onDeleteClick || !!onEditClick;
   const totalColumns = columns.length + (hasActions ? 1 : 0);
+  const isEmptyState = loading || rows.length === 0;
 
   return (
     <Box
@@ -115,6 +116,7 @@ function DataTable<T extends { id?: number | string; name?: string }>({
             minWidth: "100%",
             borderCollapse: "separate",
             borderSpacing: 0,
+            ...(isEmptyState && { height: "100%" }),
           }}
         >
           <TableHead>
@@ -158,14 +160,15 @@ function DataTable<T extends { id?: number | string; name?: string }>({
           </TableHead>
           <TableBody>
             {loading ? (
-              <TableRow>
+              <TableRow sx={{ height: "100%" }}>
                 <TableCell
                   colSpan={totalColumns}
-                  sx={{ p: 0, borderBottom: "none" }}
+                  sx={{ height: "100%", p: 0, borderBottom: "none" }}
                 >
                   <Box
                     sx={{
-                      height: "calc(100vh - 380px)",
+                      height: "100%",
+                      minHeight: 120,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -176,14 +179,15 @@ function DataTable<T extends { id?: number | string; name?: string }>({
                 </TableCell>
               </TableRow>
             ) : rows.length === 0 ? (
-              <TableRow>
+              <TableRow sx={{ height: "100%" }}>
                 <TableCell
                   colSpan={totalColumns}
-                  sx={{ p: 0, borderBottom: "none" }}
+                  sx={{ height: "100%", p: 0, borderBottom: "none" }}
                 >
                   <Box
                     sx={{
-                      height: "calc(100vh - 380px)",
+                      height: "100%",
+                      minHeight: 120,
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",

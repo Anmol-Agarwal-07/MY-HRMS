@@ -1,13 +1,8 @@
-import { Outlet } from "react-router-dom";
+import TabbedPageLayout from "@/components/pageLayout/TabbedPageLayout";
 import LeaveTrackerTabs from "./LeaveTrackerTabs";
 
 const LeaveTrackerLayout = () => {
-  return (
-    <>
-      <LeaveTrackerTabs />
-      <Outlet />
-    </>
-  );
+  return <TabbedPageLayout tabs={<LeaveTrackerTabs />} />;
 };
 
 export default LeaveTrackerLayout;

@@ -1,9 +1,10 @@
 import { useMemo, useState } from "react";
-import { Box } from "@mui/material";
 
 import usePaginatedTable from "@/components/dataTable/usePaginatedData";
 import DataTable, { type Column } from "@/components/dataTable";
+import DataTableContainer from "@/components/pageLayout/DataTableContainer";
 import PageCard from "@/components/pageLayout/PageCard";
+import PageLayout from "@/components/pageLayout/PageLayout";
 import PageToolbar from "@/components/pageLayout/PageToolbar";
 import StatusChip from "@/components/StatusChip";
 
@@ -99,7 +100,7 @@ const CostCenters = () => {
   };
 
   return (
-    <Box p={2}>
+    <PageLayout sx={{ p: 2 }}>
       <PageCard>
         <PageToolbar
           search={search}
@@ -108,13 +109,7 @@ const CostCenters = () => {
           onAdd={() => openCostCenterForm()}
         />
 
-        <Box
-          sx={{
-            height: "calc(100vh - 240px)",
-            overflowX: "auto",
-            pt: 2,
-          }}
-        >
+        <DataTableContainer>
           <DataTable<CostCenter>
             columns={columns}
             rows={rows}
@@ -138,7 +133,7 @@ const CostCenters = () => {
             onEditClick={openCostCenterForm}
             onDeleteClick={handleDelete}
           />
-        </Box>
+        </DataTableContainer>
 
         {costCenterLayer.open && (
           <CostCenterForm
@@ -148,7 +143,7 @@ const CostCenters = () => {
           />
         )}
       </PageCard>
-    </Box>
+    </PageLayout>
   );
 };
 

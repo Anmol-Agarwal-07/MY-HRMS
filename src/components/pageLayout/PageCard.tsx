@@ -6,6 +6,10 @@ const PageCard = ({ children }: PropsWithChildren) => {
   return (
     <Box
       sx={{
+        display: "flex",
+        flexDirection: "column",
+        flex: 1,
+        minHeight: 0,
         background: COLORS.BACKGROUND.PAPER,
         p: 3,
         borderRadius: "12px",

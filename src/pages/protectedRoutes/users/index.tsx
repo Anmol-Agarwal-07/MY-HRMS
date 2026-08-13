@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
-import { Box, Typography } from "@mui/material";
+import { Typography } from "@mui/material";
 
 import usePaginatedTable from "@/components/dataTable/usePaginatedData";
 import DataTable, { type Column } from "@/components/dataTable";
+import DataTableContainer from "@/components/pageLayout/DataTableContainer";
 import PageCard from "@/components/pageLayout/PageCard";
+import PageLayout from "@/components/pageLayout/PageLayout";
 import PageToolbar from "@/components/pageLayout/PageToolbar";
 import StatusChip from "@/components/StatusChip";
 
@@ -95,7 +97,7 @@ const Users = () => {
   };
 
   return (
-    <Box px={4}>
+    <PageLayout>
       <PageCard>
         <PageToolbar
           search={search}
@@ -103,7 +105,7 @@ const Users = () => {
           addLabel="Add User"
           onAdd={() => openUserForm()}
         />
-        <Box sx={{ height: "calc(100vh - 210px)", overflowX: "auto", pt: 2 }}>
+        <DataTableContainer>
           <DataTable<User>
             rows={rows}
             columns={columns}
@@ -127,7 +129,7 @@ const Users = () => {
               setPage(0);
             }}
           />
-        </Box>
+        </DataTableContainer>
 
         {userLayer.open && (
           <UserForm
@@ -137,7 +139,7 @@ const Users = () => {
           />
         )}
       </PageCard>
-    </Box>
+    </PageLayout>
   );
 };
 

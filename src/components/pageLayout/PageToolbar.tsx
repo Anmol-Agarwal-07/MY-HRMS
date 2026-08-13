@@ -48,7 +48,7 @@ const PageToolbar = ({
 
   return (
     <>
-      <Box display="flex" justifyContent="space-between" alignItems="center">
+      <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ flexShrink: 0 }}>
         <FilterButton onClick={onFilterClick} />
 
         {!isTablet ? (

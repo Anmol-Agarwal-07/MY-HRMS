@@ -25,6 +25,7 @@ import { useTheme } from "@mui/material/styles";
 
 // Components
 import SearchField from "@/components/SearchField";
+import PageLayout from "@/components/pageLayout/PageLayout";
 import PermissionTable, {
   type AllRolePermissions,
 } from "./components/PermissionTable";
@@ -155,9 +156,13 @@ const RolePermissions = () => {
   };
 
   return (
-    <Box px={4}>
+    <PageLayout>
       <Box
         sx={{
+          display: "flex",
+          flexDirection: "column",
+          flex: 1,
+          minHeight: 0,
           background: COLORS.BACKGROUND.PAPER,
           borderRadius: "16px",
           boxShadow: "0px 2px 12px rgba(0,0,0,0.03)",
@@ -170,6 +175,7 @@ const RolePermissions = () => {
           alignItems="center"
           px={3}
           py={2.5}
+          sx={{ flexShrink: 0 }}
         >
           {!isTablet ? (
             <Box display="flex" gap={2} alignItems="center">
@@ -201,7 +207,8 @@ const RolePermissions = () => {
         </Box>
         <Box
           sx={{
-            height: "calc(100vh - 190px)",
+            flex: 1,
+            minHeight: 0,
             overflowY: "auto",
             p: 3,
             "&::-webkit-scrollbar": {
@@ -329,7 +336,7 @@ const RolePermissions = () => {
           </ListItemText>
         </MenuItem>
       </Menu>
-    </Box>
+    </PageLayout>
   );
 };
 

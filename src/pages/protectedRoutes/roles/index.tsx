@@ -1,9 +1,11 @@
 import { useMemo, useState } from "react";
-import { Avatar, Box, Stack, Typography } from "@mui/material";
+import { Avatar, Stack, Typography } from "@mui/material";
 
 import usePaginatedTable from "@/components/dataTable/usePaginatedData";
 import DataTable, { type Column } from "@/components/dataTable";
+import DataTableContainer from "@/components/pageLayout/DataTableContainer";
 import PageCard from "@/components/pageLayout/PageCard";
+import PageLayout from "@/components/pageLayout/PageLayout";
 import PageToolbar from "@/components/pageLayout/PageToolbar";
 import StatusChip from "@/components/StatusChip";
 
@@ -117,7 +119,7 @@ const Roles = () => {
   };
 
   return (
-    <Box px={4}>
+    <PageLayout>
       <PageCard>
         <PageToolbar
           search={search}
@@ -125,7 +127,7 @@ const Roles = () => {
           addLabel="Add Role"
           onAdd={() => openRoleForm()}
         />
-        <Box sx={{ height: "calc(100vh - 210px)", overflowX: "auto", pt: 2 }}>
+        <DataTableContainer>
           <DataTable<Role>
             rows={rows}
             columns={columns}
@@ -149,7 +151,7 @@ const Roles = () => {
               setPage(0);
             }}
           />
-        </Box>
+        </DataTableContainer>
         {roleLayer.open && (
           <RoleForm
             open={roleLayer.open}
@@ -158,7 +160,7 @@ const Roles = () => {
           />
         )}
       </PageCard>
-    </Box>
+    </PageLayout>
   );
 };
 
