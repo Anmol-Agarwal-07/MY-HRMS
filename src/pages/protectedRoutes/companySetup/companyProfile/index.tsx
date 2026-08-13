@@ -47,14 +47,19 @@ const CompanyProfile = () => {
   const columns: Column<CompanyProfile>[] = useMemo(
     () => [
       {
-        id: "companyName",
-        label: "Company Name",
+        id: "brandName",
+        label: "Brand Name",
         sortable: true,
       },
       {
         id: "legalName",
         label: "Legal Name",
         render: (row) => row.legalName || "-",
+      },
+      {
+        id: "gstNumber",
+        label: "GST Number",
+        render: (row) => row.gstNumber || "-",
       },
       {
         id: "email",

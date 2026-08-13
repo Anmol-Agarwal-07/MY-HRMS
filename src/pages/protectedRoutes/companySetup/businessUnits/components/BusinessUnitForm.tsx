@@ -4,7 +4,11 @@ import * as Yup from "yup";
 import { Box, FormControlLabel, MenuItem, Stack, Switch } from "@mui/material";
 import { Formik, type FormikProps } from "formik";
 import { useRef } from "react";
-import type { BusinessUnit } from "@/types/companySetup/businessUnit";
+import type {
+  AddBusinessUnitPayload,
+  BusinessUnit,
+  BusinessUnitPayload,
+} from "@/types/companySetup/businessUnit";
 import {
   useAddBusinessUnit,
   useUpdateBusinessUnit,
@@ -13,10 +17,10 @@ import { useGetCompanyProfiles } from "@/hooks/companySetup/useCompanyProfile";
 
 interface BusinessUnitFormValues {
   id?: number;
-  businessUnitName: string;
-  businessUnitCode: string;
-  description: string;
   companyProfileId: number;
+  name: string;
+  code: string;
+  description: string;
   isActive: boolean;
 }
 
@@ -28,16 +32,16 @@ interface BusinessUnitFormProps {
 }
 
 const defaultValues: BusinessUnitFormValues = {
-  businessUnitName: "",
-  businessUnitCode: "",
-  description: "",
   companyProfileId: 0,
+  name: "",
+  code: "",
+  description: "",
   isActive: true,
 };
 
 const validationSchema = Yup.object({
-  businessUnitName: Yup.string().required("Business unit name is required"),
-  businessUnitCode: Yup.string().required("Business unit code is required"),
+  name: Yup.string().required("Business unit name is required"),
+  code: Yup.string().required("Business unit code is required"),
   companyProfileId: Yup.number()
     .min(1, "Company profile is required")
     .required("Company profile is required"),
@@ -47,11 +51,28 @@ const mapBusinessUnitToFormValues = (
   businessUnit?: BusinessUnit | null,
 ): BusinessUnitFormValues => ({
   id: businessUnit?.id,
-  businessUnitName: businessUnit?.businessUnitName || "",
-  businessUnitCode: businessUnit?.businessUnitCode || "",
-  description: businessUnit?.description || "",
   companyProfileId: businessUnit?.companyProfileId || 0,
+  name: businessUnit?.name || "",
+  code: businessUnit?.code || "",
+  description: businessUnit?.description || "",
   isActive: businessUnit?.isActive ?? true,
+});
+
+const toAddPayload = (
+  values: BusinessUnitFormValues,
+): AddBusinessUnitPayload => ({
+  companyProfileId: values.companyProfileId,
+  name: values.name,
+  code: values.code,
+  description: values.description,
+  isActive: values.isActive,
+});
+
+const toUpdatePayload = (
+  values: BusinessUnitFormValues,
+): BusinessUnitPayload => ({
+  id: values.id,
+  ...toAddPayload(values),
 });
 
 const BusinessUnitForm = ({
@@ -79,11 +100,11 @@ const BusinessUnitForm = ({
 
   const handleSubmitForm = (values: BusinessUnitFormValues) => {
     if (values.id) {
-      updateBusinessUnit(values, {
+      updateBusinessUnit(toUpdatePayload(values), {
         onSuccess: () => onClose(),
       });
     } else {
-      createBusinessUnit(values, {
+      createBusinessUnit(toAddPayload(values), {
         onSuccess: () => onClose(),
       });
     }
@@ -115,11 +136,11 @@ const BusinessUnitForm = ({
         >
           <Box component="form" id={formId} onSubmit={handleSubmit}>
             <Stack spacing={2}>
-              <FormField name="businessUnitName" label="Business Unit Name" required>
-                <Input name="businessUnitName" />
+              <FormField name="name" label="Business Unit Name" required>
+                <Input name="name" />
               </FormField>
-              <FormField name="businessUnitCode" label="Business Unit Code" required>
-                <Input name="businessUnitCode" />
+              <FormField name="code" label="Business Unit Code" required>
+                <Input name="code" />
               </FormField>
               <FormField name="companyProfileId" label="Company Profile" required>
                 <Input
@@ -132,7 +153,7 @@ const BusinessUnitForm = ({
                   ) : (
                     companyProfiles.map((profile) => (
                       <MenuItem key={profile.id} value={profile.id}>
-                        {profile.companyName}
+                        {profile.brandName}
                       </MenuItem>
                     ))
                   )}

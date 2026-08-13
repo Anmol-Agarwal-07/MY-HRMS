@@ -4,7 +4,11 @@ import * as Yup from "yup";
 import { Box, FormControlLabel, MenuItem, Stack, Switch } from "@mui/material";
 import { Formik, type FormikProps } from "formik";
 import { useRef } from "react";
-import type { CostCenter } from "@/types/companySetup/costCenter";
+import type {
+  AddCostCenterPayload,
+  CostCenter,
+  CostCenterPayload,
+} from "@/types/companySetup/costCenter";
 import {
   useAddCostCenter,
   useUpdateCostCenter,
@@ -13,10 +17,10 @@ import { useGetCompanyProfiles } from "@/hooks/companySetup/useCompanyProfile";
 
 interface CostCenterFormValues {
   id?: number;
-  costCenterName: string;
-  costCenterCode: string;
-  description: string;
   companyProfileId: number;
+  name: string;
+  code: string;
+  description: string;
   isActive: boolean;
 }
 
@@ -28,16 +32,16 @@ interface CostCenterFormProps {
 }
 
 const defaultValues: CostCenterFormValues = {
-  costCenterName: "",
-  costCenterCode: "",
-  description: "",
   companyProfileId: 0,
+  name: "",
+  code: "",
+  description: "",
   isActive: true,
 };
 
 const validationSchema = Yup.object({
-  costCenterName: Yup.string().required("Cost center name is required"),
-  costCenterCode: Yup.string().required("Cost center code is required"),
+  name: Yup.string().required("Cost center name is required"),
+  code: Yup.string().required("Cost center code is required"),
   companyProfileId: Yup.number()
     .min(1, "Company profile is required")
     .required("Company profile is required"),
@@ -47,11 +51,24 @@ const mapCostCenterToFormValues = (
   costCenter?: CostCenter | null,
 ): CostCenterFormValues => ({
   id: costCenter?.id,
-  costCenterName: costCenter?.costCenterName || "",
-  costCenterCode: costCenter?.costCenterCode || "",
-  description: costCenter?.description || "",
   companyProfileId: costCenter?.companyProfileId || 0,
+  name: costCenter?.name || "",
+  code: costCenter?.code || "",
+  description: costCenter?.description || "",
   isActive: costCenter?.isActive ?? true,
+});
+
+const toAddPayload = (values: CostCenterFormValues): AddCostCenterPayload => ({
+  companyProfileId: values.companyProfileId,
+  name: values.name,
+  code: values.code,
+  description: values.description,
+  isActive: values.isActive,
+});
+
+const toUpdatePayload = (values: CostCenterFormValues): CostCenterPayload => ({
+  id: values.id,
+  ...toAddPayload(values),
 });
 
 const CostCenterForm = ({
@@ -79,11 +96,11 @@ const CostCenterForm = ({
 
   const handleSubmitForm = (values: CostCenterFormValues) => {
     if (values.id) {
-      updateCostCenter(values, {
+      updateCostCenter(toUpdatePayload(values), {
         onSuccess: () => onClose(),
       });
     } else {
-      createCostCenter(values, {
+      createCostCenter(toAddPayload(values), {
         onSuccess: () => onClose(),
       });
     }
@@ -115,11 +132,11 @@ const CostCenterForm = ({
         >
           <Box component="form" id={formId} onSubmit={handleSubmit}>
             <Stack spacing={2}>
-              <FormField name="costCenterName" label="Cost Center Name" required>
-                <Input name="costCenterName" />
+              <FormField name="name" label="Cost Center Name" required>
+                <Input name="name" />
               </FormField>
-              <FormField name="costCenterCode" label="Cost Center Code" required>
-                <Input name="costCenterCode" />
+              <FormField name="code" label="Cost Center Code" required>
+                <Input name="code" />
               </FormField>
               <FormField name="companyProfileId" label="Company Profile" required>
                 <Input
@@ -132,7 +149,7 @@ const CostCenterForm = ({
                   ) : (
                     companyProfiles.map((profile) => (
                       <MenuItem key={profile.id} value={profile.id}>
-                        {profile.companyName}
+                        {profile.brandName}
                       </MenuItem>
                     ))
                   )}

@@ -4,7 +4,11 @@ import type {
   FetchParams,
   FetchResult,
 } from "@/components/dataTable/usePaginatedData";
-import type { Branch, BranchPayload } from "@/types/companySetup/branch";
+import type {
+  AddBranchPayload,
+  Branch,
+  BranchPayload,
+} from "@/types/companySetup/branch";
 import type { ApiResponse, PaginatedResponse } from "@/types/response";
 
 const {
@@ -46,7 +50,7 @@ export const getAllBranches = async ({
   };
 };
 
-export const addBranch = async (payload: BranchPayload) => {
+export const addBranch = async (payload: AddBranchPayload) => {
   const { data } = await axiosClient.post(ADD_BRANCH, payload);
   return data;
 };

@@ -4,23 +4,28 @@ import * as Yup from "yup";
 import { Box, FormControlLabel, Stack, Switch } from "@mui/material";
 import { Formik, type FormikProps } from "formik";
 import { useRef } from "react";
-import type { CompanyProfile } from "@/types/companySetup/companyProfile";
-import { useAddCompanyProfile, useUpdateCompanyProfile } from "@/hooks/companySetup/useCompanyProfile";
+import type {
+  AddCompanyProfilePayload,
+  CompanyProfile,
+  CompanyProfilePayload,
+} from "@/types/companySetup/companyProfile";
+import {
+  useAddCompanyProfile,
+  useUpdateCompanyProfile,
+} from "@/hooks/companySetup/useCompanyProfile";
 
 interface CompanyProfileFormValues {
   id?: number;
-  companyName: string;
   legalName: string;
-  registrationNumber: string;
-  taxId: string;
+  brandName: string;
+  logoUrl: string;
+  gstNumber: string;
+  panNumber: string;
+  tanNumber: string;
+  registeredOfficeAddress: string;
+  website: string;
   email: string;
   phoneNumber: string;
-  address: string;
-  city: string;
-  state: string;
-  country: string;
-  postalCode: string;
-  website: string;
   isActive: boolean;
 }
 
@@ -32,53 +37,78 @@ interface CompanyProfileFormProps {
 }
 
 const defaultValues: CompanyProfileFormValues = {
-  companyName: "",
   legalName: "",
-  registrationNumber: "",
-  taxId: "",
+  brandName: "",
+  logoUrl: "",
+  gstNumber: "",
+  panNumber: "",
+  tanNumber: "",
+  registeredOfficeAddress: "",
+  website: "",
   email: "",
   phoneNumber: "",
-  address: "",
-  city: "",
-  state: "",
-  country: "",
-  postalCode: "",
-  website: "",
   isActive: true,
 };
 
 const validationSchema = Yup.object({
-  companyName: Yup.string().required("Company name is required"),
-  legalName: Yup.string(),
-  registrationNumber: Yup.string(),
-  taxId: Yup.string(),
+  legalName: Yup.string().required("Legal name is required"),
+  brandName: Yup.string().required("Brand name is required"),
+  logoUrl: Yup.string().test(
+    "is-url-or-empty",
+    "Enter a valid URL",
+    (value) => !value || Yup.string().url().isValidSync(value),
+  ),
+  gstNumber: Yup.string(),
+  panNumber: Yup.string(),
+  tanNumber: Yup.string(),
+  registeredOfficeAddress: Yup.string().required("Registered office address is required"),
+  website: Yup.string().test(
+    "is-url-or-empty",
+    "Enter a valid URL",
+    (value) => !value || Yup.string().url().isValidSync(value),
+  ),
   email: Yup.string().email("Enter a valid email"),
   phoneNumber: Yup.string(),
-  address: Yup.string(),
-  city: Yup.string(),
-  state: Yup.string(),
-  country: Yup.string(),
-  postalCode: Yup.string(),
-  website: Yup.string().url("Enter a valid URL"),
 });
 
 const mapCompanyProfileToFormValues = (
   profile?: CompanyProfile | null,
 ): CompanyProfileFormValues => ({
   id: profile?.id,
-  companyName: profile?.companyName || "",
   legalName: profile?.legalName || "",
-  registrationNumber: profile?.registrationNumber || "",
-  taxId: profile?.taxId || "",
+  brandName: profile?.brandName || "",
+  logoUrl: profile?.logoUrl || "",
+  gstNumber: profile?.gstNumber || "",
+  panNumber: profile?.panNumber || "",
+  tanNumber: profile?.tanNumber || "",
+  registeredOfficeAddress: profile?.registeredOfficeAddress || "",
+  website: profile?.website || "",
   email: profile?.email || "",
   phoneNumber: profile?.phoneNumber || "",
-  address: profile?.address || "",
-  city: profile?.city || "",
-  state: profile?.state || "",
-  country: profile?.country || "",
-  postalCode: profile?.postalCode || "",
-  website: profile?.website || "",
   isActive: profile?.isActive ?? true,
+});
+
+const toAddPayload = (
+  values: CompanyProfileFormValues,
+): AddCompanyProfilePayload => ({
+  legalName: values.legalName,
+  brandName: values.brandName,
+  logoUrl: values.logoUrl,
+  gstNumber: values.gstNumber,
+  panNumber: values.panNumber,
+  tanNumber: values.tanNumber,
+  registeredOfficeAddress: values.registeredOfficeAddress,
+  website: values.website,
+  email: values.email,
+  phoneNumber: values.phoneNumber,
+  isActive: values.isActive,
+});
+
+const toUpdatePayload = (
+  values: CompanyProfileFormValues,
+): CompanyProfilePayload => ({
+  id: values.id,
+  ...toAddPayload(values),
 });
 
 const CompanyProfileForm = ({
@@ -103,11 +133,11 @@ const CompanyProfileForm = ({
 
   const handleSubmitForm = (values: CompanyProfileFormValues) => {
     if (values.id) {
-      updateCompanyProfile(values, {
+      updateCompanyProfile(toUpdatePayload(values), {
         onSuccess: () => onClose(),
       });
     } else {
-      createCompanyProfile(values, {
+      createCompanyProfile(toAddPayload(values), {
         onSuccess: () => onClose(),
       });
     }
@@ -139,41 +169,39 @@ const CompanyProfileForm = ({
         >
           <Box component="form" id={formId} onSubmit={handleSubmit}>
             <Stack spacing={2}>
-              <FormField name="companyName" label="Company Name" required>
-                <Input name="companyName" />
-              </FormField>
-              <FormField name="legalName" label="Legal Name">
+              <FormField name="legalName" label="Legal Name" required>
                 <Input name="legalName" />
               </FormField>
-              <FormField name="registrationNumber" label="Registration Number">
-                <Input name="registrationNumber" />
+              <FormField name="brandName" label="Brand Name" required>
+                <Input name="brandName" />
               </FormField>
-              <FormField name="taxId" label="Tax ID">
-                <Input name="taxId" />
+              <FormField name="logoUrl" label="Logo URL">
+                <Input name="logoUrl" />
+              </FormField>
+              <FormField name="gstNumber" label="GST Number">
+                <Input name="gstNumber" />
+              </FormField>
+              <FormField name="panNumber" label="PAN Number">
+                <Input name="panNumber" />
+              </FormField>
+              <FormField name="tanNumber" label="TAN Number">
+                <Input name="tanNumber" />
+              </FormField>
+              <FormField
+                name="registeredOfficeAddress"
+                label="Registered Office Address"
+                required
+              >
+                <Input name="registeredOfficeAddress" multiline rows={2} />
+              </FormField>
+              <FormField name="website" label="Website">
+                <Input name="website" />
               </FormField>
               <FormField name="email" label="Email">
                 <Input name="email" />
               </FormField>
               <FormField name="phoneNumber" label="Phone Number">
                 <Input name="phoneNumber" />
-              </FormField>
-              <FormField name="address" label="Address">
-                <Input name="address" multiline rows={2} />
-              </FormField>
-              <FormField name="city" label="City">
-                <Input name="city" />
-              </FormField>
-              <FormField name="state" label="State">
-                <Input name="state" />
-              </FormField>
-              <FormField name="country" label="Country">
-                <Input name="country" />
-              </FormField>
-              <FormField name="postalCode" label="Postal Code">
-                <Input name="postalCode" />
-              </FormField>
-              <FormField name="website" label="Website">
-                <Input name="website" />
               </FormField>
               {isEdit && (
                 <FormControlLabel

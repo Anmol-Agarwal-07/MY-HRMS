@@ -50,12 +50,12 @@ const BusinessUnits = () => {
   const columns: Column<BusinessUnit>[] = useMemo(
     () => [
       {
-        id: "businessUnitName",
+        id: "name",
         label: "Business Unit Name",
         sortable: true,
       },
       {
-        id: "businessUnitCode",
+        id: "code",
         label: "Business Unit Code",
       },
       {

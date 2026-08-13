@@ -50,12 +50,12 @@ const CostCenters = () => {
   const columns: Column<CostCenter>[] = useMemo(
     () => [
       {
-        id: "costCenterName",
+        id: "name",
         label: "Cost Center Name",
         sortable: true,
       },
       {
-        id: "costCenterCode",
+        id: "code",
         label: "Cost Center Code",
       },
       {

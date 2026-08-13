@@ -4,9 +4,10 @@ import {
   Button,
   FormControlLabel,
   MenuItem,
-  Stack,
+  Select,
   Switch,
   Typography,
+  type SelectChangeEvent,
 } from "@mui/material";
 import { Formik } from "formik";
 import * as Yup from "yup";
@@ -19,30 +20,29 @@ import {
   useGetConfiguration,
   useSaveConfiguration,
 } from "@/hooks/companySetup/useConfiguration";
-import type { CompanyConfiguration } from "@/types/companySetup/configuration";
+import type {
+  CompanyConfiguration,
+  CompanyConfigurationPayload,
+} from "@/types/companySetup/configuration";
 
 interface ConfigurationFormValues {
   id?: number;
   companyProfileId: number;
-  timeZone: string;
-  dateFormat: string;
-  currency: string;
-  fiscalYearStart: string;
-  fiscalYearEnd: string;
-  workWeekStart: string;
-  workWeekEnd: string;
+  workingDays: string;
+  weeklyOffs: string;
+  financialYearStartMonth: number;
+  payrollCycleStartDay: number;
+  payrollCycleEndDay: number;
   isActive: boolean;
 }
 
 const defaultValues: ConfigurationFormValues = {
   companyProfileId: 0,
-  timeZone: "",
-  dateFormat: "",
-  currency: "",
-  fiscalYearStart: "",
-  fiscalYearEnd: "",
-  workWeekStart: "",
-  workWeekEnd: "",
+  workingDays: "",
+  weeklyOffs: "",
+  financialYearStartMonth: 0,
+  payrollCycleStartDay: 0,
+  payrollCycleEndDay: 0,
   isActive: true,
 };
 
@@ -50,41 +50,21 @@ const validationSchema = Yup.object({
   companyProfileId: Yup.number()
     .min(1, "Company profile is required")
     .required("Company profile is required"),
-  timeZone: Yup.string().required("Time zone is required"),
-  dateFormat: Yup.string().required("Date format is required"),
-  currency: Yup.string().required("Currency is required"),
-  fiscalYearStart: Yup.string().required("Fiscal year start is required"),
-  fiscalYearEnd: Yup.string().required("Fiscal year end is required"),
-  workWeekStart: Yup.string().required("Work week start is required"),
-  workWeekEnd: Yup.string().required("Work week end is required"),
+  workingDays: Yup.string().required("Working days are required"),
+  weeklyOffs: Yup.string().required("Weekly offs are required"),
+  financialYearStartMonth: Yup.number()
+    .min(1, "Financial year start month is required")
+    .max(12, "Enter a valid month")
+    .required("Financial year start month is required"),
+  payrollCycleStartDay: Yup.number()
+    .min(1, "Payroll cycle start day is required")
+    .max(31, "Enter a valid day")
+    .required("Payroll cycle start day is required"),
+  payrollCycleEndDay: Yup.number()
+    .min(1, "Payroll cycle end day is required")
+    .max(31, "Enter a valid day")
+    .required("Payroll cycle end day is required"),
 });
-
-const mapConfigurationToFormValues = (
-  config?: CompanyConfiguration | null,
-): ConfigurationFormValues => ({
-  id: config?.id,
-  companyProfileId: config?.companyProfileId || 0,
-  timeZone: config?.timeZone || "",
-  dateFormat: config?.dateFormat || "",
-  currency: config?.currency || "",
-  fiscalYearStart: config?.fiscalYearStart || "",
-  fiscalYearEnd: config?.fiscalYearEnd || "",
-  workWeekStart: config?.workWeekStart || "",
-  workWeekEnd: config?.workWeekEnd || "",
-  isActive: config?.isActive ?? true,
-});
-
-const timeZoneOptions = [
-  "UTC",
-  "UTC+5:30 (India)",
-  "UTC+8 (Singapore)",
-  "UTC-5 (Eastern Time)",
-  "UTC-8 (Pacific Time)",
-];
-
-const dateFormatOptions = ["DD/MM/YYYY", "MM/DD/YYYY", "YYYY-MM-DD"];
-
-const currencyOptions = ["INR", "USD", "EUR", "SGD", "GBP"];
 
 const dayOptions = [
   "Monday",
@@ -95,6 +75,57 @@ const dayOptions = [
   "Saturday",
   "Sunday",
 ];
+
+const monthOptions = [
+  { value: 1, label: "January" },
+  { value: 2, label: "February" },
+  { value: 3, label: "March" },
+  { value: 4, label: "April" },
+  { value: 5, label: "May" },
+  { value: 6, label: "June" },
+  { value: 7, label: "July" },
+  { value: 8, label: "August" },
+  { value: 9, label: "September" },
+  { value: 10, label: "October" },
+  { value: 11, label: "November" },
+  { value: 12, label: "December" },
+];
+
+const parseDays = (value: string) =>
+  value
+    ? value
+        .split(",")
+        .map((day) => day.trim())
+        .filter(Boolean)
+    : [];
+
+const formatDays = (days: string[]) => days.join(",");
+
+const mapConfigurationToFormValues = (
+  config?: CompanyConfiguration | null,
+): ConfigurationFormValues => ({
+  id: config?.id,
+  companyProfileId: config?.companyProfileId || 0,
+  workingDays: config?.workingDays || "",
+  weeklyOffs: config?.weeklyOffs || "",
+  financialYearStartMonth: config?.financialYearStartMonth || 0,
+  payrollCycleStartDay: config?.payrollCycleStartDay || 0,
+  payrollCycleEndDay: config?.payrollCycleEndDay || 0,
+  isActive: config?.isActive ?? true,
+});
+
+const toSavePayload = (
+  values: ConfigurationFormValues,
+): CompanyConfigurationPayload => ({
+  ...(values.id ? { id: values.id } : {}),
+  companyProfileId: values.companyProfileId,
+  workingDays: values.workingDays,
+  weeklyOffs: values.weeklyOffs,
+  financialYearStartMonth: values.financialYearStartMonth,
+  payrollCycleStartDay: values.payrollCycleStartDay,
+  payrollCycleEndDay: values.payrollCycleEndDay,
+  isActive: values.isActive,
+});
 
 const Configuration = () => {
   const { data: companyProfilesData, isLoading: companyProfilesLoading } =
@@ -114,12 +145,44 @@ const Configuration = () => {
     ? mapConfigurationToFormValues(configurationData)
     : { ...defaultValues, companyProfileId: selectedCompanyProfileId || 0 };
 
+  const handleDaysChange =
+    (
+      field: "workingDays" | "weeklyOffs",
+      setFieldValue: (field: string, value: string) => void,
+    ) =>
+    (event: SelectChangeEvent<string[]>) => {
+      const value = event.target.value;
+      setFieldValue(
+        field,
+        formatDays(typeof value === "string" ? value.split(",") : value),
+      );
+    };
+
   return (
-    <Box p={2}>
+    <Box
+      p={2}
+      sx={{
+        display: "flex",
+        flexDirection: "column",
+        flex: 1,
+        minHeight: 0,
+        height: "100%",
+      }}
+    >
       <PageCard>
-        <Typography variant="h6" sx={{ mb: 2 }}>
-          Company Configuration
-        </Typography>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            flex: 1,
+            minHeight: 0,
+            height: "100%",
+          }}
+        >
+          <Typography variant="h6" sx={{ mb: 2, flexShrink: 0 }}>
+            Company Configuration
+          </Typography>
+
         <Formik<ConfigurationFormValues>
           key={selectedCompanyProfileId ?? "new"}
           initialValues={initialValues}
@@ -127,7 +190,7 @@ const Configuration = () => {
           validateOnMount
           validationSchema={validationSchema}
           onSubmit={(values, { setSubmitting }) => {
-            saveConfiguration(values, {
+            saveConfiguration(toSavePayload(values), {
               onSuccess: () => setSubmitting(false),
               onError: () => setSubmitting(false),
             });
@@ -144,147 +207,190 @@ const Configuration = () => {
             <Box
               component="form"
               onSubmit={handleSubmit}
-              sx={{ maxWidth: 600 }}
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                flex: 1,
+                minHeight: 0,
+              }}
             >
-              <Stack spacing={2}>
-                <FormField
-                  name="companyProfileId"
-                  label="Company Profile"
-                  required
+              <Box
+                sx={{
+                  flex: 1,
+                  minHeight: 0,
+                  overflowY: "auto",
+                  pr: 1,
+                }}
+              >
+                <Box
+                  display="grid"
+                  gridTemplateColumns={{
+                    xs: "1fr",
+                    sm: "repeat(2, minmax(0, 1fr))",
+                  }}
+                  gap={2}
                 >
-                  <Input
-                    name="companyProfileId"
-                    select
-                    disabled={companyProfilesLoading}
-                    onChange={(e) => {
-                      const profileId = Number(e.target.value);
-                      setSelectedCompanyProfileId(profileId);
-                      setFieldValue("companyProfileId", profileId);
-                    }}
-                  >
-                    {companyProfilesLoading ? (
-                      <MenuItem value="">Loading...</MenuItem>
-                    ) : (
-                      companyProfiles.map((profile) => (
-                        <MenuItem key={profile.id} value={profile.id}>
-                          {profile.companyName}
-                        </MenuItem>
-                      ))
-                    )}
-                  </Input>
-                </FormField>
-
-                {selectedCompanyProfileId && configurationLoading && (
-                  <Box sx={{ py: 4 }}>
-                    <Loader />
-                  </Box>
-                )}
-
-                {!configurationLoading && selectedCompanyProfileId && (
-                  <>
-                    <FormField name="timeZone" label="Time Zone" required>
-                      <Input name="timeZone" select>
-                        {timeZoneOptions.map((option) => (
-                          <MenuItem key={option} value={option}>
-                            {option}
-                          </MenuItem>
-                        ))}
-                      </Input>
-                    </FormField>
-                    <FormField name="dateFormat" label="Date Format" required>
-                      <Input name="dateFormat" select>
-                        {dateFormatOptions.map((option) => (
-                          <MenuItem key={option} value={option}>
-                            {option}
-                          </MenuItem>
-                        ))}
-                      </Input>
-                    </FormField>
-                    <FormField name="currency" label="Currency" required>
-                      <Input name="currency" select>
-                        {currencyOptions.map((option) => (
-                          <MenuItem key={option} value={option}>
-                            {option}
-                          </MenuItem>
-                        ))}
-                      </Input>
-                    </FormField>
+                  <Box gridColumn={{ xs: "1", sm: "1 / -1" }}>
                     <FormField
-                      name="fiscalYearStart"
-                      label="Fiscal Year Start"
+                      name="companyProfileId"
+                      label="Company Profile"
                       required
                     >
-                      <Input name="fiscalYearStart" select>
-                        {dayOptions.map((option) => (
-                          <MenuItem key={option} value={option}>
-                            {option}
-                          </MenuItem>
-                        ))}
-                      </Input>
-                    </FormField>
-                    <FormField
-                      name="fiscalYearEnd"
-                      label="Fiscal Year End"
-                      required
-                    >
-                      <Input name="fiscalYearEnd" select>
-                        {dayOptions.map((option) => (
-                          <MenuItem key={option} value={option}>
-                            {option}
-                          </MenuItem>
-                        ))}
-                      </Input>
-                    </FormField>
-                    <FormField
-                      name="workWeekStart"
-                      label="Work Week Start"
-                      required
-                    >
-                      <Input name="workWeekStart" select>
-                        {dayOptions.map((option) => (
-                          <MenuItem key={option} value={option}>
-                            {option}
-                          </MenuItem>
-                        ))}
-                      </Input>
-                    </FormField>
-                    <FormField name="workWeekEnd" label="Work Week End" required>
-                      <Input name="workWeekEnd" select>
-                        {dayOptions.map((option) => (
-                          <MenuItem key={option} value={option}>
-                            {option}
-                          </MenuItem>
-                        ))}
-                      </Input>
-                    </FormField>
-                    {configurationData && (
-                      <FormControlLabel
-                        control={
-                          <Switch
-                            checked={values.isActive}
-                            onChange={(e) =>
-                              setFieldValue("isActive", e.target.checked)
-                            }
-                          />
-                        }
-                        label="Active"
-                      />
-                    )}
-                    <Box>
-                      <Button
-                        type="submit"
-                        variant="contained"
-                        disabled={!dirty || !isValid || isSubmitting || isSaving}
+                      <Input
+                        name="companyProfileId"
+                        select
+                        disabled={companyProfilesLoading}
+                        onChange={(e) => {
+                          const profileId = Number(e.target.value);
+                          setSelectedCompanyProfileId(profileId);
+                          setFieldValue("companyProfileId", profileId);
+                        }}
                       >
-                        {isSaving ? "Saving..." : "Save Configuration"}
-                      </Button>
+                        {companyProfilesLoading ? (
+                          <MenuItem value="">Loading...</MenuItem>
+                        ) : (
+                          companyProfiles.map((profile) => (
+                            <MenuItem key={profile.id} value={profile.id}>
+                              {profile.brandName}
+                            </MenuItem>
+                          ))
+                        )}
+                      </Input>
+                    </FormField>
+                  </Box>
+
+                  {selectedCompanyProfileId && configurationLoading && (
+                    <Box gridColumn={{ xs: "1", sm: "1 / -1" }} sx={{ py: 4 }}>
+                      <Loader />
                     </Box>
-                  </>
-                )}
-              </Stack>
+                  )}
+
+                  {!configurationLoading && selectedCompanyProfileId && (
+                    <>
+                      <FormField
+                        name="workingDays"
+                        label="Working Days"
+                        required
+                      >
+                        <Select
+                          multiple
+                          fullWidth
+                          value={parseDays(values.workingDays)}
+                          onChange={handleDaysChange(
+                            "workingDays",
+                            setFieldValue,
+                          )}
+                          renderValue={(selected) => selected.join(", ")}
+                        >
+                          {dayOptions.map((option) => (
+                            <MenuItem key={option} value={option}>
+                              {option}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormField>
+
+                      <FormField name="weeklyOffs" label="Weekly Offs" required>
+                        <Select
+                          multiple
+                          fullWidth
+                          value={parseDays(values.weeklyOffs)}
+                          onChange={handleDaysChange(
+                            "weeklyOffs",
+                            setFieldValue,
+                          )}
+                          renderValue={(selected) => selected.join(", ")}
+                        >
+                          {dayOptions.map((option) => (
+                            <MenuItem key={option} value={option}>
+                              {option}
+                            </MenuItem>
+                          ))}
+                        </Select>
+                      </FormField>
+
+                      <FormField
+                        name="financialYearStartMonth"
+                        label="Financial Year Start Month"
+                        required
+                      >
+                        <Input name="financialYearStartMonth" select>
+                          <MenuItem value={0}>Select month</MenuItem>
+                          {monthOptions.map((option) => (
+                            <MenuItem key={option.value} value={option.value}>
+                              {option.label}
+                            </MenuItem>
+                          ))}
+                        </Input>
+                      </FormField>
+
+                      <FormField
+                        name="payrollCycleStartDay"
+                        label="Payroll Cycle Start Day"
+                        required
+                      >
+                        <Input
+                          name="payrollCycleStartDay"
+                          type="number"
+                          slotProps={{ htmlInput: { min: 1, max: 31 } }}
+                        />
+                      </FormField>
+
+                      <FormField
+                        name="payrollCycleEndDay"
+                        label="Payroll Cycle End Day"
+                        required
+                      >
+                        <Input
+                          name="payrollCycleEndDay"
+                          type="number"
+                          slotProps={{ htmlInput: { min: 1, max: 31 } }}
+                        />
+                      </FormField>
+
+                      {configurationData && (
+                        <Box display="flex" alignItems="center">
+                          <FormControlLabel
+                            control={
+                              <Switch
+                                checked={values.isActive}
+                                onChange={(e) =>
+                                  setFieldValue("isActive", e.target.checked)
+                                }
+                              />
+                            }
+                            label="Active"
+                          />
+                        </Box>
+                      )}
+                    </>
+                  )}
+                </Box>
+              </Box>
+
+              {!configurationLoading && selectedCompanyProfileId && (
+                <Box
+                  sx={{
+                    flexShrink: 0,
+                    pt: 2,
+                    borderTop: 1,
+                    borderColor: "divider",
+                    mt: 2,
+                  }}
+                >
+                  <Button
+                    type="submit"
+                    variant="contained"
+                    disabled={!dirty || !isValid || isSubmitting || isSaving}
+                  >
+                    {isSaving ? "Saving..." : "Save Configuration"}
+                  </Button>
+                </Box>
+              )}
             </Box>
           )}
         </Formik>
+        </Box>
       </PageCard>
     </Box>
   );

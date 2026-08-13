@@ -5,6 +5,7 @@ import type {
   FetchResult,
 } from "@/components/dataTable/usePaginatedData";
 import type {
+  AddBusinessUnitPayload,
   BusinessUnit,
   BusinessUnitPayload,
 } from "@/types/companySetup/businessUnit";
@@ -48,7 +49,7 @@ export const getAllBusinessUnits = async ({
   };
 };
 
-export const addBusinessUnit = async (payload: BusinessUnitPayload) => {
+export const addBusinessUnit = async (payload: AddBusinessUnitPayload) => {
   const { data } = await axiosClient.post(ADD_BUSINESS_UNIT, payload);
   return data;
 };

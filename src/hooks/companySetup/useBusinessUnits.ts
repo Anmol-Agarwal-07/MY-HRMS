@@ -8,7 +8,10 @@ import {
   updateBusinessUnit,
 } from "@/api/companySetup/businessUnitController";
 import { ERROR_MESSAGES, SUCCESS_MESSAGES } from "@/constants";
-import type { BusinessUnitPayload } from "@/types/companySetup/businessUnit";
+import type {
+  AddBusinessUnitPayload,
+  BusinessUnitPayload,
+} from "@/types/companySetup/businessUnit";
 
 const {
   ADD_BUSINESS_UNIT_SUCCESS,
@@ -28,7 +31,7 @@ export const useGetBusinessUnits = () => {
       const res = await getAllBusinessUnits({
         page: 0,
         rowsPerPage: 1000,
-        orderBy: "businessUnitName",
+        orderBy: "name",
         order: "asc",
       });
       return res.data;
@@ -50,7 +53,8 @@ export const useAddBusinessUnit = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: BusinessUnitPayload) => addBusinessUnit(payload),
+    mutationFn: (payload: AddBusinessUnitPayload) =>
+      addBusinessUnit(payload),
     onSuccess: () => {
       toast.success(ADD_BUSINESS_UNIT_SUCCESS);
       queryClient.invalidateQueries({ queryKey: ["businessUnits"] });

@@ -5,6 +5,7 @@ import type {
   FetchResult,
 } from "@/components/dataTable/usePaginatedData";
 import type {
+  AddCostCenterPayload,
   CostCenter,
   CostCenterPayload,
 } from "@/types/companySetup/costCenter";
@@ -48,7 +49,7 @@ export const getAllCostCenters = async ({
   };
 };
 
-export const addCostCenter = async (payload: CostCenterPayload) => {
+export const addCostCenter = async (payload: AddCostCenterPayload) => {
   const { data } = await axiosClient.post(ADD_COST_CENTER, payload);
   return data;
 };

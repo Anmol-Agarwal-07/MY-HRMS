@@ -4,7 +4,11 @@ import * as Yup from "yup";
 import { Box, FormControlLabel, MenuItem, Stack, Switch } from "@mui/material";
 import { Formik, type FormikProps } from "formik";
 import { useRef } from "react";
-import type { Branch } from "@/types/companySetup/branch";
+import type {
+  AddBranchPayload,
+  Branch,
+  BranchPayload,
+} from "@/types/companySetup/branch";
 import {
   useAddBranch,
   useUpdateBranch,
@@ -13,6 +17,7 @@ import { useGetCompanyProfiles } from "@/hooks/companySetup/useCompanyProfile";
 
 interface BranchFormValues {
   id?: number;
+  companyProfileId: number;
   branchName: string;
   branchCode: string;
   address: string;
@@ -20,9 +25,6 @@ interface BranchFormValues {
   state: string;
   country: string;
   postalCode: string;
-  phoneNumber: string;
-  email: string;
-  companyProfileId: number;
   isActive: boolean;
 }
 
@@ -34,6 +36,7 @@ interface BranchFormProps {
 }
 
 const defaultValues: BranchFormValues = {
+  companyProfileId: 0,
   branchName: "",
   branchCode: "",
   address: "",
@@ -41,9 +44,6 @@ const defaultValues: BranchFormValues = {
   state: "",
   country: "",
   postalCode: "",
-  phoneNumber: "",
-  email: "",
-  companyProfileId: 0,
   isActive: true,
 };
 
@@ -53,11 +53,11 @@ const validationSchema = Yup.object({
   companyProfileId: Yup.number()
     .min(1, "Company profile is required")
     .required("Company profile is required"),
-  email: Yup.string().email("Enter a valid email"),
 });
 
 const mapBranchToFormValues = (branch?: Branch | null): BranchFormValues => ({
   id: branch?.id,
+  companyProfileId: branch?.companyProfileId || 0,
   branchName: branch?.branchName || "",
   branchCode: branch?.branchCode || "",
   address: branch?.address || "",
@@ -65,10 +65,24 @@ const mapBranchToFormValues = (branch?: Branch | null): BranchFormValues => ({
   state: branch?.state || "",
   country: branch?.country || "",
   postalCode: branch?.postalCode || "",
-  phoneNumber: branch?.phoneNumber || "",
-  email: branch?.email || "",
-  companyProfileId: branch?.companyProfileId || 0,
   isActive: branch?.isActive ?? true,
+});
+
+const toAddPayload = (values: BranchFormValues): AddBranchPayload => ({
+  companyProfileId: values.companyProfileId,
+  branchName: values.branchName,
+  branchCode: values.branchCode,
+  address: values.address,
+  city: values.city,
+  state: values.state,
+  country: values.country,
+  postalCode: values.postalCode,
+  isActive: values.isActive,
+});
+
+const toUpdatePayload = (values: BranchFormValues): BranchPayload => ({
+  id: values.id,
+  ...toAddPayload(values),
 });
 
 const BranchForm = ({ open, onClose, branch, loading = false }: BranchFormProps) => {
@@ -87,11 +101,11 @@ const BranchForm = ({ open, onClose, branch, loading = false }: BranchFormProps)
 
   const handleSubmitForm = (values: BranchFormValues) => {
     if (values.id) {
-      updateBranch(values, {
+      updateBranch(toUpdatePayload(values), {
         onSuccess: () => onClose(),
       });
     } else {
-      createBranch(values, {
+      createBranch(toAddPayload(values), {
         onSuccess: () => onClose(),
       });
     }
@@ -140,7 +154,7 @@ const BranchForm = ({ open, onClose, branch, loading = false }: BranchFormProps)
                   ) : (
                     companyProfiles.map((profile) => (
                       <MenuItem key={profile.id} value={profile.id}>
-                        {profile.companyName}
+                        {profile.brandName}
                       </MenuItem>
                     ))
                   )}
@@ -160,12 +174,6 @@ const BranchForm = ({ open, onClose, branch, loading = false }: BranchFormProps)
               </FormField>
               <FormField name="postalCode" label="Postal Code">
                 <Input name="postalCode" />
-              </FormField>
-              <FormField name="phoneNumber" label="Phone Number">
-                <Input name="phoneNumber" />
-              </FormField>
-              <FormField name="email" label="Email">
-                <Input name="email" />
               </FormField>
               {isEdit && (
                 <FormControlLabel

@@ -7,7 +7,10 @@ import {
   updateCompanyProfile,
 } from "@/api/companySetup/companyProfileController";
 import { ERROR_MESSAGES, SUCCESS_MESSAGES } from "@/constants";
-import type { CompanyProfilePayload } from "@/types/companySetup/companyProfile";
+import type {
+  AddCompanyProfilePayload,
+  CompanyProfilePayload,
+} from "@/types/companySetup/companyProfile";
 
 const { ADD_COMPANY_PROFILE_SUCCESS, UPDATE_COMPANY_PROFILE_SUCCESS } =
   SUCCESS_MESSAGES;
@@ -21,7 +24,7 @@ export const useGetCompanyProfiles = () => {
       const res = await getAllCompanyProfiles({
         page: 0,
         rowsPerPage: 1000,
-        orderBy: "companyName",
+        orderBy: "brandName",
         order: "asc",
       });
       return res.data;
@@ -43,7 +46,8 @@ export const useAddCompanyProfile = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: CompanyProfilePayload) => addCompanyProfile(payload),
+    mutationFn: (payload: AddCompanyProfilePayload) =>
+      addCompanyProfile(payload),
     onSuccess: () => {
       toast.success(ADD_COMPANY_PROFILE_SUCCESS);
       queryClient.invalidateQueries({ queryKey: ["companyProfiles"] });

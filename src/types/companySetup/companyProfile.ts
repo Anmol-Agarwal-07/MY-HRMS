@@ -1,34 +1,33 @@
 export interface CompanyProfile {
   id: number;
-  companyName: string;
   legalName: string;
-  registrationNumber: string;
-  taxId: string;
-  email: string;
-  phoneNumber: string;
-  address: string;
-  city: string;
-  state: string;
-  country: string;
-  postalCode: string;
-  website: string;
+  brandName: string;
+  logoUrl: string | null;
+  gstNumber: string | null;
+  panNumber: string | null;
+  tanNumber: string | null;
+  registeredOfficeAddress: string;
+  website: string | null;
+  email: string | null;
+  phoneNumber: string | null;
   isActive: boolean;
   createdDate: string;
+  updatedDate: string | null;
 }
 
 export interface CompanyProfilePayload {
   id?: number;
-  companyName: string;
   legalName: string;
-  registrationNumber: string;
-  taxId: string;
+  brandName: string;
+  logoUrl: string;
+  gstNumber: string;
+  panNumber: string;
+  tanNumber: string;
+  registeredOfficeAddress: string;
+  website: string;
   email: string;
   phoneNumber: string;
-  address: string;
-  city: string;
-  state: string;
-  country: string;
-  postalCode: string;
-  website: string;
   isActive: boolean;
 }
+
+export type AddCompanyProfilePayload = Omit<CompanyProfilePayload, "id">;

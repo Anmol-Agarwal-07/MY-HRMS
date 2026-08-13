@@ -8,7 +8,10 @@ import {
   updateCostCenter,
 } from "@/api/companySetup/costCenterController";
 import { ERROR_MESSAGES, SUCCESS_MESSAGES } from "@/constants";
-import type { CostCenterPayload } from "@/types/companySetup/costCenter";
+import type {
+  AddCostCenterPayload,
+  CostCenterPayload,
+} from "@/types/companySetup/costCenter";
 
 const { ADD_COST_CENTER_SUCCESS, UPDATE_COST_CENTER_SUCCESS, DELETE_COST_CENTER_SUCCESS } =
   SUCCESS_MESSAGES;
@@ -22,7 +25,7 @@ export const useGetCostCenters = () => {
       const res = await getAllCostCenters({
         page: 0,
         rowsPerPage: 1000,
-        orderBy: "costCenterName",
+        orderBy: "name",
         order: "asc",
       });
       return res.data;
@@ -44,7 +47,7 @@ export const useAddCostCenter = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: CostCenterPayload) => addCostCenter(payload),
+    mutationFn: (payload: AddCostCenterPayload) => addCostCenter(payload),
     onSuccess: () => {
       toast.success(ADD_COST_CENTER_SUCCESS);
       queryClient.invalidateQueries({ queryKey: ["costCenters"] });

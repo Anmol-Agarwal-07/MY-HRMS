@@ -8,7 +8,10 @@ import {
   updateBranch,
 } from "@/api/companySetup/branchController";
 import { ERROR_MESSAGES, SUCCESS_MESSAGES } from "@/constants";
-import type { BranchPayload } from "@/types/companySetup/branch";
+import type {
+  AddBranchPayload,
+  BranchPayload,
+} from "@/types/companySetup/branch";
 
 const { ADD_BRANCH_SUCCESS, UPDATE_BRANCH_SUCCESS, DELETE_BRANCH_SUCCESS } =
   SUCCESS_MESSAGES;
@@ -44,7 +47,7 @@ export const useAddBranch = () => {
   const queryClient = useQueryClient();
 
   return useMutation({
-    mutationFn: (payload: BranchPayload) => addBranch(payload),
+    mutationFn: (payload: AddBranchPayload) => addBranch(payload),
     onSuccess: () => {
       toast.success(ADD_BRANCH_SUCCESS);
       queryClient.invalidateQueries({ queryKey: ["branches"] });
