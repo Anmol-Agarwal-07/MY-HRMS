@@ -34,6 +34,18 @@ export const SUCCESS_MESSAGES = {
   ADD_EMPLOYEE_DOCUMENT_SUCCESS: "Document added successfully",
   UPDATE_EMPLOYEE_DOCUMENT_SUCCESS: "Document updated successfully",
   DELETE_EMPLOYEE_DOCUMENT_SUCCESS: "Document deleted successfully",
+  ADD_COMPANY_PROFILE_SUCCESS: "Company profile added successfully",
+  UPDATE_COMPANY_PROFILE_SUCCESS: "Company profile updated successfully",
+  ADD_BRANCH_SUCCESS: "Branch added successfully",
+  UPDATE_BRANCH_SUCCESS: "Branch updated successfully",
+  DELETE_BRANCH_SUCCESS: "Branch deleted successfully",
+  ADD_BUSINESS_UNIT_SUCCESS: "Business unit added successfully",
+  UPDATE_BUSINESS_UNIT_SUCCESS: "Business unit updated successfully",
+  DELETE_BUSINESS_UNIT_SUCCESS: "Business unit deleted successfully",
+  ADD_COST_CENTER_SUCCESS: "Cost center added successfully",
+  UPDATE_COST_CENTER_SUCCESS: "Cost center updated successfully",
+  DELETE_COST_CENTER_SUCCESS: "Cost center deleted successfully",
+  SAVE_CONFIGURATION_SUCCESS: "Configuration saved successfully",
 };
 
 export const ERROR_MESSAGES = {
@@ -73,6 +85,18 @@ export const ERROR_MESSAGES = {
   ADD_EMPLOYEE_DOCUMENT_FAILURE: "Failed to add document",
   UPDATE_EMPLOYEE_DOCUMENT_FAILURE: "Failed to update document",
   DELETE_EMPLOYEE_DOCUMENT_FAILURE: "Failed to delete document",
+  ADD_COMPANY_PROFILE_FAILURE: "Failed to add company profile",
+  UPDATE_COMPANY_PROFILE_FAILURE: "Failed to update company profile",
+  ADD_BRANCH_FAILURE: "Failed to add branch",
+  UPDATE_BRANCH_FAILURE: "Failed to update branch",
+  DELETE_BRANCH_FAILURE: "Failed to delete branch",
+  ADD_BUSINESS_UNIT_FAILURE: "Failed to add business unit",
+  UPDATE_BUSINESS_UNIT_FAILURE: "Failed to update business unit",
+  DELETE_BUSINESS_UNIT_FAILURE: "Failed to delete business unit",
+  ADD_COST_CENTER_FAILURE: "Failed to add cost center",
+  UPDATE_COST_CENTER_FAILURE: "Failed to update cost center",
+  DELETE_COST_CENTER_FAILURE: "Failed to delete cost center",
+  SAVE_CONFIGURATION_FAILURE: "Failed to save configuration",
 };
 
 export const loginFormInitialValues = {

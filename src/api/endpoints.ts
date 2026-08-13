@@ -96,3 +96,44 @@ export const USER_ROLES = {
     `userRoles/getRolesByUser/${userId}`,
   REMOVE_USER_ROLE: "/userRoles/removeRole",
 };
+
+export const COMPANY_SETUP_ENDPOINTS = {
+  // Company Profile
+  ADD_COMPANY_PROFILE: "/companySetup/addCompanyProfile",
+  UPDATE_COMPANY_PROFILE: "/companySetup/updateCompanyProfile",
+  GET_ALL_COMPANY_PROFILES: "/companySetup/getAllCompanyProfiles",
+  GET_COMPANY_PROFILE_BY_ID: (id: number | string) =>
+    `/companySetup/getCompanyProfileById/${id}`,
+
+  // Branch
+  ADD_BRANCH: "/companySetup/addBranch",
+  UPDATE_BRANCH: "/companySetup/updateBranch",
+  GET_ALL_BRANCHES: "/companySetup/getAllBranches",
+  GET_BRANCH_BY_ID: (id: number | string) =>
+    `/companySetup/getBranchById/${id}`,
+  DELETE_BRANCH_BY_ID: (id: number | string) =>
+    `/companySetup/deleteBranchById/${id}`,
+
+  // Business Unit
+  ADD_BUSINESS_UNIT: "/companySetup/addBusinessUnit",
+  UPDATE_BUSINESS_UNIT: "/companySetup/updateBusinessUnit",
+  GET_ALL_BUSINESS_UNITS: "/companySetup/getAllBusinessUnits",
+  GET_BUSINESS_UNIT_BY_ID: (id: number | string) =>
+    `/companySetup/getBusinessUnitById/${id}`,
+  DELETE_BUSINESS_UNIT_BY_ID: (id: number | string) =>
+    `/companySetup/deleteBusinessUnitById/${id}`,
+
+  // Cost Center
+  ADD_COST_CENTER: "/companySetup/addCostCenter",
+  UPDATE_COST_CENTER: "/companySetup/updateCostCenter",
+  GET_ALL_COST_CENTERS: "/companySetup/getAllCostCenters",
+  GET_COST_CENTER_BY_ID: (id: number | string) =>
+    `/companySetup/getCostCenterById/${id}`,
+  DELETE_COST_CENTER_BY_ID: (id: number | string) =>
+    `/companySetup/deleteCostCenterById/${id}`,
+
+  // Configuration
+  SAVE_CONFIGURATION: "/companySetup/saveConfiguration",
+  GET_CONFIGURATION: (companyProfileId: number | string) =>
+    `/companySetup/getConfiguration/${companyProfileId}`,
+} as const;

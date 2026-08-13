@@ -1,0 +1,156 @@
+import { useMemo, useState } from "react";
+import { Box } from "@mui/material";
+
+import usePaginatedTable from "@/components/dataTable/usePaginatedData";
+import DataTable, { type Column } from "@/components/dataTable";
+import PageCard from "@/components/pageLayout/PageCard";
+import PageToolbar from "@/components/pageLayout/PageToolbar";
+import StatusChip from "@/components/StatusChip";
+
+import { getAllBranches } from "@/api/companySetup/branchController";
+import { useDeleteBranch } from "@/hooks/companySetup/useBranches";
+
+import BranchForm from "./components/BranchForm";
+import type { Branch } from "@/types/companySetup/branch";
+import { useDebounce } from "use-debounce";
+
+const Branches = () => {
+  const [search, setSearch] = useState("");
+  const [debouncedSearch] = useDebounce(search, 500);
+  const {
+    rows,
+    totalCount,
+    isFetching,
+    loading,
+    page,
+    rowsPerPage,
+    order,
+    orderBy,
+    setOrder,
+    setPage,
+    setRowsPerPage,
+    setOrderBy,
+  } = usePaginatedTable<Branch>("branches", getAllBranches, debouncedSearch);
+
+  const { mutate: deleteBranch } = useDeleteBranch();
+
+  const [branchLayer, setBranchLayer] = useState<{
+    open: boolean;
+    data: Branch | null;
+  }>({
+    open: false,
+    data: null,
+  });
+
+  const columns: Column<Branch>[] = useMemo(
+    () => [
+      {
+        id: "branchName",
+        label: "Branch Name",
+        sortable: true,
+      },
+      {
+        id: "branchCode",
+        label: "Branch Code",
+      },
+      {
+        id: "city",
+        label: "City",
+        render: (row) => row.city || "-",
+      },
+      {
+        id: "country",
+        label: "Country",
+        render: (row) => row.country || "-",
+      },
+      {
+        id: "isActive",
+        label: "Status",
+        render: (row) => <StatusChip active={row.isActive} />,
+      },
+    ],
+    [],
+  );
+
+  const openBranchForm = (branch: Branch | null = null) => {
+    setBranchLayer({
+      open: true,
+      data: branch,
+    });
+  };
+
+  const closeBranchForm = () => {
+    setBranchLayer({
+      open: false,
+      data: null,
+    });
+  };
+
+  const handleDelete = (row: Branch) => {
+    if (row.id) {
+      deleteBranch(row.id);
+    }
+  };
+
+  const handleSearchChange = (value: string) => {
+    setSearch(value);
+    if (page !== 0) {
+      setPage(0);
+    }
+  };
+
+  return (
+    <Box px={4}>
+      <PageCard>
+        <PageToolbar
+          search={search}
+          onSearchChange={handleSearchChange}
+          addLabel="Add Branch"
+          onAdd={() => openBranchForm()}
+        />
+
+        <Box
+          sx={{
+            height: "calc(100vh - 210px)",
+            overflowX: "auto",
+            pt: 2,
+          }}
+        >
+          <DataTable<Branch>
+            columns={columns}
+            rows={rows}
+            totalCount={totalCount}
+            loading={loading || isFetching}
+            page={page}
+            rowsPerPage={rowsPerPage}
+            order={order}
+            orderBy={orderBy}
+            onPageChange={setPage}
+            onRowsPerPageChange={(value) => {
+              setRowsPerPage(value);
+              setPage(0);
+            }}
+            onSort={(property, order) => {
+              setOrderBy(property);
+              setOrder(order);
+              setPage(0);
+            }}
+            onRowClick={openBranchForm}
+            onEditClick={openBranchForm}
+            onDeleteClick={handleDelete}
+          />
+        </Box>
+
+        {branchLayer.open && (
+          <BranchForm
+            open={branchLayer.open}
+            branch={branchLayer.data}
+            onClose={closeBranchForm}
+          />
+        )}
+      </PageCard>
+    </Box>
+  );
+};
+
+export default Branches;

@@ -48,6 +48,24 @@ const Departments = lazy(() => import("@/pages/protectedRoutes/departments"));
 const OfficeLocations = lazy(
   () => import("@/pages/protectedRoutes/officeLocations"),
 );
+const CompanySetupLayout = lazy(
+  () => import("@/pages/protectedRoutes/companySetup"),
+);
+const CompanyProfile = lazy(
+  () => import("@/pages/protectedRoutes/companySetup/companyProfile"),
+);
+const Branches = lazy(
+  () => import("@/pages/protectedRoutes/companySetup/branches"),
+);
+const BusinessUnits = lazy(
+  () => import("@/pages/protectedRoutes/companySetup/businessUnits"),
+);
+const CostCenters = lazy(
+  () => import("@/pages/protectedRoutes/companySetup/costCenters"),
+);
+const Configuration = lazy(
+  () => import("@/pages/protectedRoutes/companySetup/configuration"),
+);
 
 // Layouts
 const PublicLayout = lazy(() => import("@/pages/publicRoutes"));
@@ -81,6 +99,13 @@ export const PATHS = {
   DEPARTMENTS: "/Departments",
   DESIGNATIONS: "/Designations",
   OFFICE_LOCATIONS: "/OfficeLocations",
+
+  COMPANY_SETUP: "/CompanySetup",
+  COMPANY_PROFILE: "CompanyProfile",
+  BRANCHES: "Branches",
+  BUSINESS_UNITS: "BusinessUnits",
+  COST_CENTERS: "CostCenters",
+  COMPANY_CONFIGURATION: "Configuration",
 };
 
 type AppRouteObject = RouteObject & {
@@ -224,6 +249,59 @@ export const routes: AppRouteObject[] = [
           subtitle: "Manage user accounts",
         },
       },
+
+      {
+        path: PATHS.COMPANY_SETUP,
+        element: <CompanySetupLayout />,
+        handle: { title: "Company Setup" },
+        children: [
+          {
+            index: true,
+            element: <Navigate to={PATHS.COMPANY_PROFILE} replace />,
+          },
+          {
+            path: PATHS.COMPANY_PROFILE,
+            element: <CompanyProfile />,
+            handle: {
+              title: "Company Profile",
+              subtitle: "Manage company information",
+            },
+          },
+          {
+            path: PATHS.BRANCHES,
+            element: <Branches />,
+            handle: {
+              title: "Branches",
+              subtitle: "Manage company branches",
+            },
+          },
+          {
+            path: PATHS.BUSINESS_UNITS,
+            element: <BusinessUnits />,
+            handle: {
+              title: "Business Units",
+              subtitle: "Manage business units",
+            },
+          },
+          {
+            path: PATHS.COST_CENTERS,
+            element: <CostCenters />,
+            handle: {
+              title: "Cost Centers",
+              subtitle: "Manage cost centers",
+            },
+          },
+          {
+            path: PATHS.COMPANY_CONFIGURATION,
+            element: <Configuration />,
+            handle: {
+              title: "Configuration",
+              subtitle: "Manage company configuration",
+            },
+          },
+        ],
+      },
+
       {
         path: PATHS.EMPLOYEES,
         handle: {

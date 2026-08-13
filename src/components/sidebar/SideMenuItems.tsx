@@ -8,6 +8,7 @@ import {
   PeopleOutline,
   PersonOutline,
   AccountCircleOutlined,
+  BusinessOutlined,
 } from "@mui/icons-material";
 import type { SideMenuItems } from "./types";
 
@@ -57,6 +58,16 @@ export const sideMenuItems: SideMenuItems[] = [
     path: PATHS.USERS,
     renderIcon: () => (
       <PersonOutline
+        fill="currentColor"
+        className="transition-all duration-200 w-5 h-5"
+      />
+    ),
+  },
+  {
+    label: "Company Setup",
+    path: PATHS.COMPANY_SETUP,
+    renderIcon: () => (
+      <BusinessOutlined
         fill="currentColor"
         className="transition-all duration-200 w-5 h-5"
       />
