@@ -10,6 +10,7 @@ import StatusChip from "@/components/StatusChip";
 
 import { getAllBusinessUnits } from "@/api/companySetup/businessUnitController";
 import { useDeleteBusinessUnit } from "@/hooks/companySetup/useBusinessUnits";
+import { useModulePermissions } from "@/permissions";
 
 import BusinessUnitForm from "./components/BusinessUnitForm";
 import type { BusinessUnit } from "@/types/companySetup/businessUnit";
@@ -38,6 +39,8 @@ const BusinessUnits = () => {
   );
 
   const { mutate: deleteBusinessUnit } = useDeleteBusinessUnit();
+  const { canCreate, canUpdate, canDelete } =
+    useModulePermissions("company_setup");
 
   const [businessUnitLayer, setBusinessUnitLayer] = useState<{
     open: boolean;
@@ -105,8 +108,12 @@ const BusinessUnits = () => {
         <PageToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          addLabel="Add Business Unit"
-          onAdd={() => openBusinessUnitForm()}
+          {...(canCreate
+            ? {
+                addLabel: "Add Business Unit",
+                onAdd: () => openBusinessUnitForm(),
+              }
+            : {})}
         />
 
         <DataTableContainer>
@@ -129,9 +136,9 @@ const BusinessUnits = () => {
               setOrder(order);
               setPage(0);
             }}
-            onRowClick={openBusinessUnitForm}
-            onEditClick={openBusinessUnitForm}
-            onDeleteClick={handleDelete}
+            onRowClick={canUpdate ? openBusinessUnitForm : undefined}
+            onEditClick={canUpdate ? openBusinessUnitForm : undefined}
+            onDeleteClick={canDelete ? handleDelete : undefined}
           />
         </DataTableContainer>
 

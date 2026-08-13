@@ -1,11 +1,16 @@
 import { lazy } from "react";
 import { Navigate, type RouteObject } from "react-router-dom";
+import { PATHS } from "@/paths";
+import PermissionGuard from "@/permissions/PermissionGuard";
+
+export { PATHS } from "@/paths";
 
 // Root Redirect
 const RootRedirect = lazy(() => import("@/RootRedirect"));
 
 // Not Found
 const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const ForbiddenPage = lazy(() => import("@/pages/ForbiddenPage"));
 
 // Public
 const Login = lazy(() => import("@/pages/publicRoutes/login"));
@@ -72,45 +77,6 @@ const Attendance = lazy(() => import("@/pages/protectedRoutes/attendance"));
 const PublicLayout = lazy(() => import("@/pages/publicRoutes"));
 const PrivateLayout = lazy(() => import("@/pages/protectedRoutes"));
 
-// Paths
-export const PATHS = {
-  LOGIN: "/Account/Login",
-  FORGOT_PASSWORD: "/Account/ForgotPassword",
-  RESET_PASSWORD: "/Account/ResetPassword",
-
-  HOME: "/Home",
-  DASHBOARD: "Dashboard",
-  OVERVIEW: "Overview",
-  CALENDAR: "Calendar",
-
-  LEAVE_TRACKER: "/LeaveTracker",
-  LEAVE_BALANCE: "LeaveBalance",
-  LEAVE_REQUESTS: "LeaveRequests",
-  LEAVE_SUMMARY: "LeaveSummary",
-  HOLIDAYS: "Holidays",
-
-  ROLES: "/Roles",
-  ROLE_PERMISSIONS: "/RolePermissions",
-  USERS: "/Users",
-
-  EMPLOYEES: "/Employees",
-  EMPLOYEE_ADD: "/Employees/add",
-  EMPLOYEE_EDIT: "/Employees/:id",
-
-  ATTENDANCE: "/Attendance",
-
-  DEPARTMENTS: "Departments",
-  DESIGNATIONS: "Designations",
-  OFFICE_LOCATIONS: "OfficeLocations",
-
-  COMPANY_SETUP: "/CompanySetup",
-  COMPANY_PROFILE: "CompanyProfile",
-  BRANCHES: "Branches",
-  BUSINESS_UNITS: "BusinessUnits",
-  COST_CENTERS: "CostCenters",
-  COMPANY_CONFIGURATION: "Configuration",
-};
-
 type AppRouteObject = RouteObject & {
   handle?: {
     title?: string;
@@ -149,7 +115,11 @@ export const routes: AppRouteObject[] = [
     children: [
       {
         path: PATHS.HOME,
-        element: <HomeLayout />,
+        element: (
+          <PermissionGuard permission="dashboard.view">
+            <HomeLayout />
+          </PermissionGuard>
+        ),
         handle: { title: "Home" },
         children: [
           {
@@ -185,7 +155,11 @@ export const routes: AppRouteObject[] = [
 
       {
         path: PATHS.LEAVE_TRACKER,
-        element: <LeaveTrackerLayout />,
+        element: (
+          <PermissionGuard permission="leave_tracker.view">
+            <LeaveTrackerLayout />
+          </PermissionGuard>
+        ),
         handle: { title: "Leave Tracker" },
         children: [
           {
@@ -229,7 +203,11 @@ export const routes: AppRouteObject[] = [
 
       {
         path: PATHS.ROLES,
-        element: <Roles />,
+        element: (
+          <PermissionGuard permission="role.view">
+            <Roles />
+          </PermissionGuard>
+        ),
         handle: {
           title: "Roles",
           subtitle: "Manage system roles",
@@ -237,7 +215,11 @@ export const routes: AppRouteObject[] = [
       },
       {
         path: PATHS.ROLE_PERMISSIONS,
-        element: <RolePermissions />,
+        element: (
+          <PermissionGuard permission="role_permission.view">
+            <RolePermissions />
+          </PermissionGuard>
+        ),
         handle: {
           title: "Role Permissions",
           subtitle: "Manage system roles and permissions",
@@ -246,7 +228,11 @@ export const routes: AppRouteObject[] = [
 
       {
         path: PATHS.USERS,
-        element: <Users />,
+        element: (
+          <PermissionGuard permission="user.view">
+            <Users />
+          </PermissionGuard>
+        ),
         handle: {
           title: "Users",
           subtitle: "Manage user accounts",
@@ -255,7 +241,11 @@ export const routes: AppRouteObject[] = [
 
       {
         path: PATHS.COMPANY_SETUP,
-        element: <CompanySetupLayout />,
+        element: (
+          <PermissionGuard permission="company_setup.view">
+            <CompanySetupLayout />
+          </PermissionGuard>
+        ),
         handle: { title: "Company Setup" },
         children: [
           {
@@ -331,7 +321,11 @@ export const routes: AppRouteObject[] = [
 
       {
         path: PATHS.ATTENDANCE,
-        element: <Attendance />,
+        element: (
+          <PermissionGuard permission="attendance.view">
+            <Attendance />
+          </PermissionGuard>
+        ),
         handle: {
           title: "Attendance",
           subtitle: "Track employee attendance",
@@ -375,7 +369,11 @@ export const routes: AppRouteObject[] = [
         children: [
           {
             index: true,
-            element: <Employees />,
+            element: (
+              <PermissionGuard permission="employee.view">
+                <Employees />
+              </PermissionGuard>
+            ),
             handle: {
               title: "Employees",
               subtitle: "View and manage employees",
@@ -383,7 +381,11 @@ export const routes: AppRouteObject[] = [
           },
           {
             path: "add",
-            element: <EmployeeFormPage />,
+            element: (
+              <PermissionGuard permission="employee.create">
+                <EmployeeFormPage />
+              </PermissionGuard>
+            ),
             handle: {
               title: "Add Employee",
               subtitle: "Create a new employee record",
@@ -391,13 +393,22 @@ export const routes: AppRouteObject[] = [
           },
           {
             path: ":id",
-            element: <EmployeeFormPage />,
+            element: (
+              <PermissionGuard permission="employee.view">
+                <EmployeeFormPage />
+              </PermissionGuard>
+            ),
             handle: {
               title: "Employee Details",
               subtitle: "View and update employee information",
             },
           },
         ],
+      },
+      {
+        path: PATHS.FORBIDDEN,
+        element: <ForbiddenPage />,
+        handle: { title: "Forbidden" },
       },
     ],
   },

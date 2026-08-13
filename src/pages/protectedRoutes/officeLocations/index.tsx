@@ -10,6 +10,7 @@ import StatusChip from "@/components/StatusChip";
 
 import { getAllOfficeLocations } from "@/api/services/officeLocations/officeLocationApis";
 import { useDeleteOfficeLocation } from "@/hooks/officeLocation/useDeleteOfficeLocation";
+import { useModulePermissions } from "@/permissions";
 
 import OfficeLocationForm from "./components/OfficeLocationForm";
 import type { OfficeLocation } from "@/types/officeLocations";
@@ -38,6 +39,8 @@ const OfficeLocations = () => {
   );
 
   const { mutate: deleteOfficeLocation } = useDeleteOfficeLocation();
+  const { canCreate, canUpdate, canDelete } =
+    useModulePermissions("company_setup");
 
   const [officeLocationLayer, setOfficeLocationLayer] = useState<{
     open: boolean;
@@ -107,8 +110,12 @@ const OfficeLocations = () => {
         <PageToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          addLabel="Add Office"
-          onAdd={() => openOfficeLocationForm()}
+          {...(canCreate
+            ? {
+                addLabel: "Add Office",
+                onAdd: () => openOfficeLocationForm(),
+              }
+            : {})}
         />
 
         <DataTableContainer>
@@ -131,9 +138,9 @@ const OfficeLocations = () => {
               setOrder(order);
               setPage(0);
             }}
-            onRowClick={openOfficeLocationForm}
-            onEditClick={openOfficeLocationForm}
-            onDeleteClick={handleDelete}
+            onRowClick={canUpdate ? openOfficeLocationForm : undefined}
+            onEditClick={canUpdate ? openOfficeLocationForm : undefined}
+            onDeleteClick={canDelete ? handleDelete : undefined}
           />
         </DataTableContainer>
 

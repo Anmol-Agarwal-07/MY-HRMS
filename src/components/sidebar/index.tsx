@@ -1,15 +1,21 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { peopleHubLogo } from "@/assets";
 import { NavLink } from "react-router-dom";
 import { ArrowForwardIos, ArrowBackIosNew } from "@mui/icons-material";
 import { Typography, Box, IconButton, Tooltip } from "@mui/material";
 import { alpha } from "@mui/material/styles";
-import { sideMenuSections } from "./SideMenuItems";
+import { filterSideMenuSections } from "@/permissions/sideMenuPermissions";
+import { usePermissions } from "@/permissions/usePermissions";
 import { COLORS, SHADOWS } from "@/themes";
 import type { SideMenuItem } from "./types";
 
 const Sidebar = () => {
   const [collapsed, setCollapsed] = useState(true);
+  const { permissions } = usePermissions();
+  const visibleSections = useMemo(
+    () => filterSideMenuSections(permissions),
+    [permissions],
+  );
 
   const renderMenuItem = (item: SideMenuItem) => {
     const content = (
@@ -195,7 +201,7 @@ const Sidebar = () => {
             gap: 0.25,
           }}
         >
-          {sideMenuSections.map((section, sectionIndex) => (
+          {visibleSections.map((section, sectionIndex) => (
             <Box key={section.heading}>
               {!collapsed ? (
                 <Typography

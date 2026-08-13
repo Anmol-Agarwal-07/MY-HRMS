@@ -11,6 +11,7 @@ import StatusChip from "@/components/StatusChip";
 
 import { getAllRoles } from "@/api/services/roles/rolesApi";
 import { useDeleteRole } from "@/hooks/roles/useDeleteRoles";
+import { useModulePermissions } from "@/permissions";
 
 import RoleForm from "./components/RoleForm";
 
@@ -38,6 +39,7 @@ const Roles = () => {
   } = usePaginatedTable<Role>("roles", getAllRoles, debouncedSearch);
 
   const { mutate: deleteRole } = useDeleteRole();
+  const { canCreate, canUpdate, canDelete } = useModulePermissions("role");
 
   const [roleLayer, setRoleLayer] = useState<{
     open: boolean;
@@ -124,8 +126,9 @@ const Roles = () => {
         <PageToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          addLabel="Add Role"
-          onAdd={() => openRoleForm()}
+          {...(canCreate
+            ? { addLabel: "Add Role", onAdd: () => openRoleForm() }
+            : {})}
         />
         <DataTableContainer>
           <DataTable<Role>
@@ -137,9 +140,9 @@ const Roles = () => {
             rowsPerPage={rowsPerPage}
             order={order}
             orderBy={orderBy}
-            onDeleteClick={handleDelete}
-            onRowClick={openRoleForm}
-            onEditClick={openRoleForm}
+            onDeleteClick={canDelete ? handleDelete : undefined}
+            onRowClick={canUpdate ? openRoleForm : undefined}
+            onEditClick={canUpdate ? openRoleForm : undefined}
             onPageChange={setPage}
             onRowsPerPageChange={(value) => {
               setRowsPerPage(value);

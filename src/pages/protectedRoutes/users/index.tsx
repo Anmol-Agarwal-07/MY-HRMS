@@ -11,6 +11,7 @@ import StatusChip from "@/components/StatusChip";
 
 import { getAllUsers } from "@/api/services/users/userApi";
 import { useDeleteUser } from "@/hooks/users/useDeleteUser";
+import { useModulePermissions } from "@/permissions";
 
 import UserForm from "./components/UserForm";
 
@@ -37,6 +38,7 @@ const Users = () => {
   } = usePaginatedTable<User>("users", getAllUsers, debouncedSearch);
 
   const { mutate: deleteUser } = useDeleteUser();
+  const { canCreate, canUpdate, canDelete } = useModulePermissions("user");
 
   const [userLayer, setUserLayer] = useState<{
     open: boolean;
@@ -102,8 +104,9 @@ const Users = () => {
         <PageToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          addLabel="Add User"
-          onAdd={() => openUserForm()}
+          {...(canCreate
+            ? { addLabel: "Add User", onAdd: () => openUserForm() }
+            : {})}
         />
         <DataTableContainer>
           <DataTable<User>
@@ -115,9 +118,9 @@ const Users = () => {
             rowsPerPage={rowsPerPage}
             order={order}
             orderBy={orderBy}
-            onDeleteClick={handleDelete}
-            onRowClick={openUserForm}
-            onEditClick={openUserForm}
+            onDeleteClick={canDelete ? handleDelete : undefined}
+            onRowClick={canUpdate ? openUserForm : undefined}
+            onEditClick={canUpdate ? openUserForm : undefined}
             onPageChange={setPage}
             onRowsPerPageChange={(value) => {
               setRowsPerPage(value);

@@ -9,6 +9,7 @@ import PageToolbar from "@/components/pageLayout/PageToolbar";
 
 import { getAllDepartments } from "@/api/services/departments/departmentApis";
 import { useDeleteDepartment } from "@/hooks/departments/useDeleteDepartment";
+import { useModulePermissions } from "@/permissions";
 
 import DepartmentForm from "./components/DepartmentForm";
 import type { Department } from "@/types/departments";
@@ -37,6 +38,8 @@ const Departments = () => {
   );
 
   const { mutate: deleteDepartment } = useDeleteDepartment();
+  const { canCreate, canUpdate, canDelete } =
+    useModulePermissions("company_setup");
 
   const [departmentLayer, setDepartmentLayer] = useState<{
     open: boolean;
@@ -100,8 +103,9 @@ const Departments = () => {
         <PageToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          addLabel="Add Department"
-          onAdd={() => openDepartmentForm()}
+          {...(canCreate
+            ? { addLabel: "Add Department", onAdd: () => openDepartmentForm() }
+            : {})}
         />
 
         <DataTableContainer>
@@ -124,9 +128,9 @@ const Departments = () => {
               setOrder(order);
               setPage(0);
             }}
-            onRowClick={openDepartmentForm}
-            onEditClick={openDepartmentForm}
-            onDeleteClick={handleDelete}
+            onRowClick={canUpdate ? openDepartmentForm : undefined}
+            onEditClick={canUpdate ? openDepartmentForm : undefined}
+            onDeleteClick={canDelete ? handleDelete : undefined}
           />
         </DataTableContainer>
 

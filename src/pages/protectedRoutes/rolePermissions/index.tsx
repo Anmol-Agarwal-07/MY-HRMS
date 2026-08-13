@@ -34,6 +34,7 @@ import PermissionTable, {
 import { useBulkSaveRolePermissions } from "@/hooks/rolePermissions/useBulkSaveRolePermissions";
 import { useGetRolePermissions } from "@/hooks/rolePermissions/useGetRolePermissions";
 import { useGetRoles } from "@/hooks/roles/useGetRoles";
+import { Permission, useModulePermissions } from "@/permissions";
 
 // Local
 import { modules } from "./constants";
@@ -81,6 +82,7 @@ const RolePermissions = () => {
   const isTablet = useMediaQuery(theme.breakpoints.down("md"));
   const { mutate: bulkSaveRolePermissions, isPending } =
     useBulkSaveRolePermissions();
+  const { canUpdate } = useModulePermissions("role_permission");
   const [anchorEl, setAnchorEl] = useState<HTMLElement | null>(null);
   const hasChanges = useMemo(() => {
     if (!rolesData?.length) return false;
@@ -190,14 +192,16 @@ const RolePermissions = () => {
                   },
                 }}
               />
-              <Button
-                variant="contained"
-                onClick={handleSave}
-                disabled={isPending || !hasChanges}
-                sx={{ width: "auto" }}
-              >
-                {isPending ? "Saving..." : "Save Changes"}
-              </Button>
+              <Permission permission="role_permission.update">
+                <Button
+                  variant="contained"
+                  onClick={handleSave}
+                  disabled={isPending || !hasChanges}
+                  sx={{ width: "auto" }}
+                >
+                  {isPending ? "Saving..." : "Save Changes"}
+                </Button>
+              </Permission>
             </Box>
           ) : (
             <IconButton onClick={(e) => setAnchorEl(e.currentTarget)}>
@@ -283,6 +287,7 @@ const RolePermissions = () => {
                       roles={rolesData ?? []}
                       permissionMap={permissionMap}
                       setPermissionMap={setPermissionMap}
+                      readOnly={!canUpdate}
                     />
                   </Paper>
                 </AccordionDetails>
@@ -321,20 +326,22 @@ const RolePermissions = () => {
           onKeyDown={(e) => e.stopPropagation()}
         />
         <Divider sx={{ my: 2 }} />
-        <MenuItem
-          onClick={() => {
-            setAnchorEl(null);
-            handleSave();
-          }}
-          disabled={isPending || !hasChanges}
-        >
-          <ListItemIcon>
-            <SaveIcon fontSize="small" />
-          </ListItemIcon>
-          <ListItemText>
-            {isPending ? "Saving..." : "Save Changes"}
-          </ListItemText>
-        </MenuItem>
+        <Permission permission="role_permission.update">
+          <MenuItem
+            onClick={() => {
+              setAnchorEl(null);
+              handleSave();
+            }}
+            disabled={isPending || !hasChanges}
+          >
+            <ListItemIcon>
+              <SaveIcon fontSize="small" />
+            </ListItemIcon>
+            <ListItemText>
+              {isPending ? "Saving..." : "Save Changes"}
+            </ListItemText>
+          </MenuItem>
+        </Permission>
       </Menu>
     </PageLayout>
   );

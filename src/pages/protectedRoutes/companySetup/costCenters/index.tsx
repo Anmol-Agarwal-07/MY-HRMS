@@ -10,6 +10,7 @@ import StatusChip from "@/components/StatusChip";
 
 import { getAllCostCenters } from "@/api/companySetup/costCenterController";
 import { useDeleteCostCenter } from "@/hooks/companySetup/useCostCenters";
+import { useModulePermissions } from "@/permissions";
 
 import CostCenterForm from "./components/CostCenterForm";
 import type { CostCenter } from "@/types/companySetup/costCenter";
@@ -38,6 +39,8 @@ const CostCenters = () => {
   );
 
   const { mutate: deleteCostCenter } = useDeleteCostCenter();
+  const { canCreate, canUpdate, canDelete } =
+    useModulePermissions("company_setup");
 
   const [costCenterLayer, setCostCenterLayer] = useState<{
     open: boolean;
@@ -105,8 +108,12 @@ const CostCenters = () => {
         <PageToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          addLabel="Add Cost Center"
-          onAdd={() => openCostCenterForm()}
+          {...(canCreate
+            ? {
+                addLabel: "Add Cost Center",
+                onAdd: () => openCostCenterForm(),
+              }
+            : {})}
         />
 
         <DataTableContainer>
@@ -129,9 +136,9 @@ const CostCenters = () => {
               setOrder(order);
               setPage(0);
             }}
-            onRowClick={openCostCenterForm}
-            onEditClick={openCostCenterForm}
-            onDeleteClick={handleDelete}
+            onRowClick={canUpdate ? openCostCenterForm : undefined}
+            onEditClick={canUpdate ? openCostCenterForm : undefined}
+            onDeleteClick={canDelete ? handleDelete : undefined}
           />
         </DataTableContainer>
 

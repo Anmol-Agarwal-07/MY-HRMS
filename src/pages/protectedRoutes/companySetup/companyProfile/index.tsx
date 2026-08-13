@@ -9,6 +9,7 @@ import PageToolbar from "@/components/pageLayout/PageToolbar";
 import StatusChip from "@/components/StatusChip";
 
 import { getAllCompanyProfiles } from "@/api/companySetup/companyProfileController";
+import { useModulePermissions } from "@/permissions";
 
 import CompanyProfileForm from "./components/CompanyProfileForm";
 import type { CompanyProfile } from "@/types/companySetup/companyProfile";
@@ -43,6 +44,7 @@ const CompanyProfile = () => {
     open: false,
     data: null,
   });
+  const { canCreate, canUpdate } = useModulePermissions("company_setup");
 
   const columns: Column<CompanyProfile>[] = useMemo(
     () => [
@@ -107,8 +109,12 @@ const CompanyProfile = () => {
         <PageToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          addLabel="Add Company Profile"
-          onAdd={() => openCompanyProfileForm()}
+          {...(canCreate
+            ? {
+                addLabel: "Add Company Profile",
+                onAdd: () => openCompanyProfileForm(),
+              }
+            : {})}
         />
 
         <DataTableContainer>
@@ -131,8 +137,8 @@ const CompanyProfile = () => {
               setOrder(order);
               setPage(0);
             }}
-            onRowClick={openCompanyProfileForm}
-            onEditClick={openCompanyProfileForm}
+            onRowClick={canUpdate ? openCompanyProfileForm : undefined}
+            onEditClick={canUpdate ? openCompanyProfileForm : undefined}
           />
         </DataTableContainer>
 

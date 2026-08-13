@@ -20,6 +20,7 @@ import {
   useGetConfiguration,
   useSaveConfiguration,
 } from "@/hooks/companySetup/useConfiguration";
+import { Permission } from "@/permissions";
 import type {
   CompanyConfiguration,
   CompanyConfigurationPayload,
@@ -378,13 +379,17 @@ const Configuration = () => {
                     mt: 2,
                   }}
                 >
-                  <Button
-                    type="submit"
-                    variant="contained"
-                    disabled={!dirty || !isValid || isSubmitting || isSaving}
-                  >
-                    {isSaving ? "Saving..." : "Save Configuration"}
-                  </Button>
+                  <Permission permission="company_setup.update">
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      disabled={
+                        !dirty || !isValid || isSubmitting || isSaving
+                      }
+                    >
+                      {isSaving ? "Saving..." : "Save Configuration"}
+                    </Button>
+                  </Permission>
                 </Box>
               )}
             </Box>

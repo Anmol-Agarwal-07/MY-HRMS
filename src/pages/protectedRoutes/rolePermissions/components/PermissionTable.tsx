@@ -33,6 +33,7 @@ interface PermissionTableProps {
   setPermissionMap: React.Dispatch<
     React.SetStateAction<Record<string, boolean>>
   >;
+  readOnly?: boolean;
 }
 
 const PermissionTable = ({
@@ -40,8 +41,10 @@ const PermissionTable = ({
   roles,
   permissionMap,
   setPermissionMap,
+  readOnly = false,
 }: PermissionTableProps) => {
   const togglePermission = (roleId: string, permission: string) => {
+    if (readOnly) return;
     setPermissionMap((prev) => {
       const updated = { ...prev };
       const key = `${roleId}.${module.name}.${permission}`;
@@ -64,6 +67,7 @@ const PermissionTable = ({
   };
 
   const toggleRole = (roleId: string, checked: boolean) => {
+    if (readOnly) return;
     setPermissionMap((prev) => {
       const updated = { ...prev };
       module.permissions.forEach((permission) => {
@@ -131,6 +135,7 @@ const PermissionTable = ({
                   <TableCell key={key} align="center">
                     <Checkbox
                       checked={permissionMap[key] ?? false}
+                      disabled={readOnly}
                       onChange={() => togglePermission(role.id, permission)}
                     />
                   </TableCell>
@@ -140,6 +145,7 @@ const PermissionTable = ({
                 <Checkbox
                   checked={roleState.checked}
                   indeterminate={roleState.indeterminate}
+                  disabled={readOnly}
                   onChange={(e) => toggleRole(role.id, e.target.checked)}
                 />
               </TableCell>

@@ -1,5 +1,5 @@
 import { HomeIcon, UmbrellaIcon } from "@/assets";
-import { PATHS } from "@/routes";
+import { PATHS } from "@/paths";
 import {
   AdminPanelSettingsOutlined,
   AccessTimeOutlined,
@@ -15,6 +15,7 @@ export const sideMenuSections: SideMenuSection[] = [
     heading: "General",
     items: [
       {
+        name: "dashboard",
         label: "Home",
         path: PATHS.HOME,
         renderIcon: () => (
@@ -30,6 +31,7 @@ export const sideMenuSections: SideMenuSection[] = [
     heading: "Organization",
     items: [
       {
+        name: "company_setup",
         label: "Company Setup",
         path: PATHS.COMPANY_SETUP,
         renderIcon: () => (
@@ -45,6 +47,7 @@ export const sideMenuSections: SideMenuSection[] = [
     heading: "People",
     items: [
       {
+        name: "employee",
         label: "Employees",
         path: PATHS.EMPLOYEES,
         renderIcon: () => (
@@ -60,6 +63,7 @@ export const sideMenuSections: SideMenuSection[] = [
     heading: "Time & Attendance",
     items: [
       {
+        name: "attendance",
         label: "Attendance",
         path: PATHS.ATTENDANCE,
         renderIcon: () => (
@@ -75,6 +79,7 @@ export const sideMenuSections: SideMenuSection[] = [
     heading: "Leave",
     items: [
       {
+        name: "leave_tracker",
         label: "Leave Tracker",
         path: PATHS.LEAVE_TRACKER,
         renderIcon: () => (
@@ -90,6 +95,7 @@ export const sideMenuSections: SideMenuSection[] = [
     heading: "Administration",
     items: [
       {
+        name: "user",
         label: "Users",
         path: PATHS.USERS,
         renderIcon: () => (
@@ -100,6 +106,7 @@ export const sideMenuSections: SideMenuSection[] = [
         ),
       },
       {
+        name: "role",
         label: "Roles",
         path: PATHS.ROLES,
         renderIcon: () => (
@@ -110,6 +117,7 @@ export const sideMenuSections: SideMenuSection[] = [
         ),
       },
       {
+        name: "role_permission",
         label: "Role Permissions",
         path: PATHS.ROLE_PERMISSIONS,
         renderIcon: () => (

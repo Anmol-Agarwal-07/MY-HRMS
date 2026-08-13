@@ -10,6 +10,7 @@ import StatusChip from "@/components/StatusChip";
 
 import { getAllBranches } from "@/api/companySetup/branchController";
 import { useDeleteBranch } from "@/hooks/companySetup/useBranches";
+import { useModulePermissions } from "@/permissions";
 
 import BranchForm from "./components/BranchForm";
 import type { Branch } from "@/types/companySetup/branch";
@@ -34,6 +35,8 @@ const Branches = () => {
   } = usePaginatedTable<Branch>("branches", getAllBranches, debouncedSearch);
 
   const { mutate: deleteBranch } = useDeleteBranch();
+  const { canCreate, canUpdate, canDelete } =
+    useModulePermissions("company_setup");
 
   const [branchLayer, setBranchLayer] = useState<{
     open: boolean;
@@ -106,8 +109,9 @@ const Branches = () => {
         <PageToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          addLabel="Add Branch"
-          onAdd={() => openBranchForm()}
+          {...(canCreate
+            ? { addLabel: "Add Branch", onAdd: () => openBranchForm() }
+            : {})}
         />
 
         <DataTableContainer>
@@ -130,9 +134,9 @@ const Branches = () => {
               setOrder(order);
               setPage(0);
             }}
-            onRowClick={openBranchForm}
-            onEditClick={openBranchForm}
-            onDeleteClick={handleDelete}
+            onRowClick={canUpdate ? openBranchForm : undefined}
+            onEditClick={canUpdate ? openBranchForm : undefined}
+            onDeleteClick={canDelete ? handleDelete : undefined}
           />
         </DataTableContainer>
 

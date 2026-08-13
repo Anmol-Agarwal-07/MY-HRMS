@@ -11,6 +11,7 @@ import StatusChip from "@/components/StatusChip";
 
 import { getAllEmployees } from "@/api/services/employees/employeeApi";
 import { useDeleteEmployee } from "@/hooks/employees/useDeleteEmployee";
+import { useModulePermissions } from "@/permissions";
 import { PATHS } from "@/routes";
 import type { Employee } from "@/types/employees";
 import { useDebounce } from "use-debounce";
@@ -40,6 +41,7 @@ const Employees = () => {
   );
 
   const { mutate: deleteEmployee } = useDeleteEmployee();
+  const { canCreate, canUpdate, canDelete } = useModulePermissions("employee");
 
   const columns: Column<Employee>[] = useMemo(
     () => [
@@ -100,8 +102,9 @@ const Employees = () => {
         <PageToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          addLabel="Add Employee"
-          onAdd={addEmployee}
+          {...(canCreate
+            ? { addLabel: "Add Employee", onAdd: addEmployee }
+            : {})}
         />
         <DataTableContainer>
           <DataTable<Employee>
@@ -123,9 +126,9 @@ const Employees = () => {
               setOrder(order);
               setPage(0);
             }}
-            onRowClick={openEmployee}
-            onEditClick={openEmployee}
-            onDeleteClick={handleDelete}
+            onRowClick={canUpdate ? openEmployee : undefined}
+            onEditClick={canUpdate ? openEmployee : undefined}
+            onDeleteClick={canDelete ? handleDelete : undefined}
           />
         </DataTableContainer>
       </PageCard>

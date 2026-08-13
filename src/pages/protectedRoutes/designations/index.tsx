@@ -9,6 +9,7 @@ import PageToolbar from "@/components/pageLayout/PageToolbar";
 
 import { getAllDesignations } from "@/api/services/designation/designationApis";
 import { useDeleteDesignation } from "@/hooks/designation/useDeleteDesignation";
+import { useModulePermissions } from "@/permissions";
 
 import DesignationForm from "./components/DesignationForm";
 import type { Designation } from "@/types/designation";
@@ -37,6 +38,8 @@ const Designations = () => {
   );
 
   const { mutate: deleteDesignation } = useDeleteDesignation();
+  const { canCreate, canUpdate, canDelete } =
+    useModulePermissions("company_setup");
 
   const [designationLayer, setDesignationLayer] = useState<{
     open: boolean;
@@ -95,8 +98,12 @@ const Designations = () => {
         <PageToolbar
           search={search}
           onSearchChange={handleSearchChange}
-          addLabel="Add Designation"
-          onAdd={() => openDesignationForm()}
+          {...(canCreate
+            ? {
+                addLabel: "Add Designation",
+                onAdd: () => openDesignationForm(),
+              }
+            : {})}
         />
 
         <DataTableContainer>
@@ -119,9 +126,9 @@ const Designations = () => {
               setOrder(order);
               setPage(0);
             }}
-            onRowClick={openDesignationForm}
-            onEditClick={openDesignationForm}
-            onDeleteClick={handleDelete}
+            onRowClick={canUpdate ? openDesignationForm : undefined}
+            onEditClick={canUpdate ? openDesignationForm : undefined}
+            onDeleteClick={canDelete ? handleDelete : undefined}
           />
         </DataTableContainer>
         {designationLayer.open && (

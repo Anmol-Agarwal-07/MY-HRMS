@@ -22,8 +22,8 @@ interface Props {
   search: string;
   onSearchChange: (value: string) => void;
 
-  addLabel: string;
-  onAdd: () => void;
+  addLabel?: string;
+  onAdd?: () => void;
 
   onFilterClick?: () => void;
 }
@@ -59,9 +59,11 @@ const PageToolbar = ({
               sx={{ width: 260 }}
             />
 
-            <Button startIcon={<Add />} onClick={onAdd} sx={{ width: "auto" }}>
-              {addLabel}
-            </Button>
+            {onAdd && addLabel ? (
+              <Button startIcon={<Add />} onClick={onAdd} sx={{ width: "auto" }}>
+                {addLabel}
+              </Button>
+            ) : null}
           </Box>
         ) : (
           <IconButton onClick={(e) => setAnchorEl(e.currentTarget)}>
@@ -100,18 +102,20 @@ const PageToolbar = ({
           onKeyDown={(e) => e.stopPropagation()}
         />
         <Divider sx={{ my: 2 }} />
-        <MenuItem
-          onClick={() => {
-            setAnchorEl(null);
-            onAdd();
-          }}
-        >
-          <ListItemIcon>
-            <Add fontSize="small" />
-          </ListItemIcon>
+        {onAdd && addLabel ? (
+          <MenuItem
+            onClick={() => {
+              setAnchorEl(null);
+              onAdd();
+            }}
+          >
+            <ListItemIcon>
+              <Add fontSize="small" />
+            </ListItemIcon>
 
-          <ListItemText>{addLabel}</ListItemText>
-        </MenuItem>
+            <ListItemText>{addLabel}</ListItemText>
+          </MenuItem>
+        ) : null}
       </Menu>
     </>
   );
